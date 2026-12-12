@@ -82,5 +82,5 @@ Annotators are identified only by codes (B, D: annotators; E1: adjudicator; E2: 
 
 ## Citation
 
-See `CITATION.cff`. A citable snapshot of each GitHub release is archived on Zenodo; the DOI is given in `CITATION.cff`
-and in the top-level `README.md`.
+See `CITATION.cff`. A citable snapshot of each GitHub release is archived on Zenodo; the DOI of each version is
+shown on its Zenodo record and in the Code and data availability statement of the manuscript.
