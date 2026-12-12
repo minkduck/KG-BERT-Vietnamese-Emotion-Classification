@@ -1,26 +1,52 @@
-# An Explainable Neuro-Symbolic PhoBERT–Ontology Framework for Vietnamese Emotion Classification
+# An Ontology-Constrained Appraisal Bottleneck with Differentiable Axioms and Learnable ABoxes for Explainable Emotion Classification
 
-Minh-Duc Huynh, Thi-Thu-Thuy Pham  
-Under review at the Journal of Intelligent Information Systems.
+Minh-Duc Huynh, Thi-Thu-Thuy Pham
+
+---
+
+This repository accompanies the manuscript above. It holds the proposed method, OCAB, and the preliminary
+lexicon-feature fusion system that the manuscript analyses in its diagnostic study.
+
+| Part | Where | Manuscript |
+| :--- | :--- | :--- |
+| **OCAB** (proposed method): library, Kaggle notebook, resource builder | [`ocab/`](ocab/README.md) | Sections 5–7 |
+| VEO-A ontology and SHACL shapes; original, TBox-R and TBox-R′ TBoxes (JSON and OWL 2); revised ABox with PROV-O provenance and the linguist-curated revisions | `ocab/resources/` | Sections 5.2, 5.7, 7.5, 7.6; Table 6 |
+| Vietnamese appraisal annotations of 800 UIT-VSMEC comments, annotation guideline, two expert reviews of the TBox | `ocab/resources/annotation/`, [`ocab/ANNOTATION_GUIDELINE.md`](ocab/ANNOTATION_GUIDELINE.md) | Sections 6.1, 6.2; Fig. 6; Tables 9, 16 |
+| Records of all OCAB runs reported in the manuscript | [`ocab/results/`](ocab/results/README.md) | Section 7 |
+| Ontology-usage audit of the preliminary system | `scripts/check_ontology_usage.py` | Section 4.2; Table 4; Fig. 2 |
+| English semantic controls of the preliminary system (RawGate-Zero, RawGate-Shuffled) | `notebooks/06-english-crosslingual/`, `results/english/` | Section 4.3; Figs. 3–4 |
+| Preliminary system: PhoBERT/ViSoBERT–ontology fusion (RawGate), VEO v1 ontology | `src/`, `notebooks/01`–`05`, `ontology/`, `configs/` | Section 4 |
+
+### Quick start
+
+```bash
+git clone https://github.com/minkduck/KG-BERT-Vietnamese-Emotion-Classification.git
+cd KG-BERT-Vietnamese-Emotion-Classification
+
+# OCAB: build the resource dataset, then run ocab/OCAB_Section7_Kaggle.ipynb on Kaggle (see ocab/README.md)
+python ocab/build_resources.py . ocab-resources
+
+# Audit of the preliminary system (Section 4.2): every line should read [OK]
+pip install rdflib unidecode numpy
+python scripts/check_ontology_usage.py
+```
+
+Full instructions for OCAB, including the experiment jobs and the tables they produce, are in
+[`ocab/README.md`](ocab/README.md).
 
 ---
 
-## Follow-up work: OCAB (`ocab/`)
+# Preliminary system: PhoBERT–ontology fusion (RawGate)
 
-The folder [`ocab/`](ocab/README.md) contains the code, the VEO-A ontology files (including the expert-revised TBoxes
-in OWL), the Vietnamese appraisal annotations with their guideline, and the run records of the follow-up manuscript
-*An Ontology-Constrained Appraisal Bottleneck with Differentiable Axioms and Learnable ABoxes for Explainable Emotion
-Classification* (Huynh and Pham, under review). That manuscript audits how the system in this repository uses its
-ontology; the audit is reproduced by `python scripts/check_ontology_usage.py`. Each GitHub release is archived on
-Zenodo (see `CITATION.cff`).
-
----
+The rest of this README documents the preliminary system analysed in Section 4 of the manuscript. It was first
+released with an earlier manuscript, and **the table, figure and section numbers below refer to that earlier
+manuscript, not to the OCAB manuscript**. Section 4 of the OCAB manuscript shows that this pipeline read only part of
+its ontology, that its ontology vector did not beat semantic controls in English, and that its Vietnamese gain over
+PhoBERT was confounded by input segmentation.
 
 ## Overview & Experiment Groups
 
-This repository provides the official source code and ontology resources for our neuro-symbolic framework for Vietnamese emotion classification.
-
-The **proposed method** is **RawGate**: a sigmoid gate $g = \sigma(W h + b)$ computed from the sentence representation $h \in \mathbb{R}^{768}$, applied element-wise to a 24-dimensional ontology vector $o \in \mathbb{R}^{24}$, with the concatenated vector $[h; g \odot o]$ passed to the classification head. The framework delivers competitive Macro-F1 alongside a **two-tier explainability framework**:
+The preliminary system is **RawGate**: a sigmoid gate $g = \sigma(W h + b)$ computed from the sentence representation $h \in \mathbb{R}^{768}$, applied element-wise to a 24-dimensional ontology vector $o \in \mathbb{R}^{24}$, with the concatenated vector $[h; g \odot o]$ passed to the classification head. It comes with a **two-tier explainability framework**:
 - **Tier-1 (Intrinsic Ontology Trace):** Sub-symbolic trace mapping from input text tokens to ontological elements (lexical entry $\to$ evocation $\to$ stimulus $\to$ emotion), accessible via `OntologyEngine.getvector(text, debug=True)`.
 - **Tier-2 (Post-hoc Explanations):** Post-hoc feature attribution and local explanations via SHAP and LIME (`notebooks/05-shap-lime/`).
 
@@ -34,9 +60,9 @@ The experimental pipeline is organized into **5 evaluation groups**:
 
 ---
 
-## Paper ↔ Code Mapping Table
+## Earlier Manuscript ↔ Code Mapping Table
 
-| Paper Section / Table / Fig | Experiment / Concept | Notebook Path | Model Class / Flags | Associated Config |
+| Earlier Manuscript Section / Table / Fig | Experiment / Concept | Notebook Path | Model Class / Flags | Associated Config |
 | :--- | :--- | :--- | :--- | :--- |
 | **Table 4** | PhoBERT Fusion Ablation | `notebooks/01-phobert-fusion-ablation/*.ipynb` | `PhoBERT_Fusion_V2` (`fusion_type`: `none`, `concat`, `gate`) | `configs/{vsfc, vsfc_ekman, vsmec}.yaml` |
 | **Table 5** | ViSoBERT Fusion Ablation | `notebooks/02-visobert-fusion-ablation/*.ipynb` | `ViSoBERT_Fusion` (`none`, `concat`, `gate`), `ViSoBERT_DeepOntology_V2` / `ViSoBERT_Residual_Fusion` (`residual_gate`) | `configs/{vsfc, vsfc_ekman, vsmec}.yaml` |
@@ -52,17 +78,34 @@ The experimental pipeline is organized into **5 evaluation groups**:
 
 ```
 .
-├── README.md                     # Project overview and reproduction instructions
-├── AUDIT_REPORT.md               # Technical audit report matching code to paper
+├── README.md                     # This file
+├── README_ENGLISH_EXTENSION.md   # English semantic-control experiment (preliminary system)
+├── AUDIT_REPORT.md               # Technical audit report matching code to the earlier manuscript
 ├── LICENSE                       # MIT License
 ├── CITATION.cff                  # Citation metadata (CFF format)
-├── requirements.txt              # Python dependencies
+├── .zenodo.json                  # Metadata for the Zenodo archive of each GitHub release
+├── requirements.txt              # Python dependencies (preliminary system)
+├── requirements_english.txt      # Python dependencies (English experiment)
 ├── .gitignore                    # Version control ignore list
+│
+├── ocab/                         # OCAB (proposed method); see ocab/README.md
+│   ├── README.md                 # Contents, reproduction steps, Kaggle jobs ↔ manuscript tables
+│   ├── ANNOTATION_GUIDELINE.md   # Appraisal annotation, adjudication, TBox-review and ABox-curation instructions
+│   ├── OCAB_Section7_Kaggle.ipynb  # Kaggle notebook that runs every experiment job
+│   ├── build_notebook.py         # Generates the notebook from lib/ocab
+│   ├── build_resources.py        # Builds the resource dataset (VEO-A, compiled TBox/ABox, splits, annotation kit)
+│   ├── lib/ocab/                 # OCAB library (TBox compilation, learnable ABox, models, training, metrics, statistics)
+│   ├── resources/                # VEO-A ontology, TBoxes (JSON, OWL 2), revised ABox, annotations, TBox reviews
+│   ├── results/                  # ocab_run_records.zip: one record per reported run
+│   ├── tools/                    # Annotation web tools, LLM annotation codes, TBox-review and OWL scripts
+│   └── docs/                     # Resource description and LLM annotation guideline (Vietnamese)
 │
 ├── ontology/
 │   ├── README.md                          # Knowledge Graph release notes & version mapping
 │   ├── ekman_appraisal_ontology.rdf       # Revision release for UIT-VSFC (91,005 triples)
-│   └── ekman_appraisal_ontology_v1.rdf    # Initial release for VSFC-Ekman & UIT-VSMEC (90,420 triples)
+│   ├── ekman_appraisal_ontology_v1.rdf    # VEO v1: release for VSFC-Ekman & UIT-VSMEC (90,420 triples)
+│   ├── ekman_appraisal_ontology_v2.rdf    # Release used for the English experiment
+│   └── english_nrc_ontology_v2_build_summary.json  # Build summary of the English lexicon
 │
 ├── data/
 │   ├── README.md                 # Dataset documentation, provenance & licensing notices
@@ -75,6 +118,7 @@ The experimental pipeline is organized into **5 evaluation groups**:
 ├── src/
 │   ├── __init__.py
 │   ├── utils.py                  # Reproducibility utilities (seed_everything, config loading)
+│   ├── language_adapters.py      # Tokenizer adapters (Vietnamese, English)
 │   ├── ontology_engine.py        # Ekman ontology query engine & vectorizer (VSFC & Ekman/VSMEC)
 │   ├── significance_test.py      # Non-parametric paired permutation test module
 │   ├── data_loading.py           # Unified data loaders (direct .zip / directory support)
@@ -83,7 +127,8 @@ The experimental pipeline is organized into **5 evaluation groups**:
 │       ├── phobert_fusion_models.py    # PhoBERT fusion & deep projection architectures
 │       ├── visobert_fusion_models.py   # ViSoBERT fusion & cross-attention architectures
 │       ├── lexicon_ontology_models.py  # VnEmoLex vs. Ontology comparative models
-│       └── final_comparison_models.py  # ViSoBERT Baseline, ALDONAr, KEAHT, and CombViSA
+│       ├── final_comparison_models.py  # ViSoBERT Baseline, ALDONAr, KEAHT, and CombViSA
+│       └── transformer_fusion_models.py  # Backbone-agnostic fusion models (English experiment)
 │
 ├── configs/
 │   ├── vsfc.yaml                 # Configuration & parameters for UIT-VSFC (3-class)
@@ -95,17 +140,19 @@ The experimental pipeline is organized into **5 evaluation groups**:
 │   ├── 02-visobert-fusion-ablation/    # Group 2: ViSoBERT ablation experiments
 │   ├── 03-lexicon-vs-ontology/         # Group 3: VnEmoLex vs. Ontology experiments
 │   ├── 04-final-model-comparison/      # Group 4: Re-implemented hybrid fusion baselines
-│   └── 05-shap-lime/                   # Group 5: Post-hoc SHAP & LIME explainability
+│   ├── 05-shap-lime/                   # Group 5: Post-hoc SHAP & LIME explainability
+│   └── 06-english-crosslingual/        # English semantic controls (DailyDialog, MELD)
 │
 ├── scripts/
-│   └── check_ontology_usage.py   # Re-runs the ontology-usage audit of the OCAB manuscript (Section 4.2)
-│
-├── ocab/                         # Follow-up work (OCAB): code, ontology/TBox files, annotations, run records
+│   ├── check_ontology_usage.py   # Re-runs the ontology-usage audit of the OCAB manuscript (Section 4.2)
+│   ├── run_experiment.py         # Runner for the English experiment
+│   └── build_english_lexicon.py  # Builds the English NRC-based lexicon
 │
 └── results/
     ├── README.md                 # Documentation for experiment logs & reproduction status
     ├── aggregate.py              # Automated per-seed aggregation script (sample std ddof=1)
-    └── VERIFICATION.md           # Cell-by-cell paper table verification matrix
+    ├── VERIFICATION.md           # Cell-by-cell verification matrix for the earlier manuscript's tables
+    └── english/                  # Five-seed English results
 ```
 
 > **Data Attribution Notice:** UIT-VSFC and UIT-VSMEC belong to their original authors (UIT-NLP); please cite and follow their original terms of use.
@@ -166,20 +213,18 @@ The repository provides both releases of the Ekman & Cognitive Appraisal Knowled
 | File Path | Total Triples | Target Experiments / Datasets | Details |
 | :--- | :---: | :--- | :--- |
 | **`ontology/ekman_appraisal_ontology.rdf`** | **91,005** | **UIT-VSFC** (3-class Sentiment) | Revision release with refined polarity weights. |
-| **`ontology/ekman_appraisal_ontology_v1.rdf`** | **90,420** | **VSFC-Ekman** & **UIT-VSMEC** (7-class Emotion) | Initial submission release backing Table 2 of the paper. |
+| **`ontology/ekman_appraisal_ontology_v1.rdf`** | **90,420** | **VSFC-Ekman** & **UIT-VSMEC** (7-class Emotion) | VEO v1, the release audited in Section 4.2 of the OCAB manuscript (Table 2 of the earlier manuscript). |
+| **`ontology/ekman_appraisal_ontology_v2.rdf`** | – | DailyDialog & MELD (English) | Release with appraisal inference used for the English semantic controls. |
 
-See [`ontology/README.md`](ontology/README.md) for full individual and property breakdowns across both releases.
+See [`ontology/README.md`](ontology/README.md) for full individual and property breakdowns. VEO-A, the revised
+ontology used by OCAB, is in `ocab/resources/ontology/` (see [`ocab/README.md`](ocab/README.md)).
 
----
-
-## Code Availability
-
-Source code and ontology resources: https://github.com/minkduck/KG-BERT-Vietnamese-Emotion-Classification
 ---
 
 ## English Cross-Lingual Confirmatory Extension
 
-The repository now includes the completed English external-validation experiment used in the revised manuscript:
+The repository includes the completed English external-validation experiment of the preliminary system, reported
+as the semantic controls in Section 4.3 of the OCAB manuscript:
 
 - **Datasets:** DailyDialog and MELD
 - **Backbone:** RoBERTa-base
@@ -194,3 +239,13 @@ The repository now includes the completed English external-validation experiment
 The English experiment adds ontology-v2 appraisal inference and two semantic controls: **RawGate-Zero** and **RawGate-Shuffled**. The five-seed results show that the predictive advantage observed for RawGate in the Vietnamese PhoBERT ablation does **not** automatically transfer to English dialogue emotion classification: NRC-flat is strongest on DailyDialog Macro-F1, while the RoBERTa text-only baseline is strongest on MELD.
 
 See [`README_ENGLISH_EXTENSION.md`](README_ENGLISH_EXTENSION.md) for reproduction instructions and [`results/english/confirmatory_5seed/README.md`](results/english/confirmatory_5seed/README.md) for the canonical corrected five-seed summaries.
+
+---
+
+## Availability and citation
+
+Code, ontology resources, annotations and run records: https://github.com/minkduck/KG-BERT-Vietnamese-Emotion-Classification
+
+Each GitHub release is archived on Zenodo with its own DOI; version 2.0.0 is the release cited in the OCAB manuscript.
+Citation metadata is in [`CITATION.cff`](CITATION.cff). The code and the files created by the authors are released
+under the MIT licence; UIT-VSFC and UIT-VSMEC belong to the UIT-NLP group and are subject to their terms.

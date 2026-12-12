@@ -1,4 +1,4 @@
-"""Re-run the ontology-usage checks of the diagnostic study (Section 3 of the KBS manuscript) with the repository's own
+"""Re-run the ontology-usage checks of the diagnostic study (Section 4 of the OCAB manuscript) with the repository's own
 OntologyEngine, so that the numbers come from the code that produced the published results.
 
 Run from the root of https://github.com/minkduck/kg-bert-vietnamese-emotion-classification :

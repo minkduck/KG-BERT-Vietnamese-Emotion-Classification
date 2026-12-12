@@ -2,7 +2,7 @@
 
 Code, ontology files, annotations and run records for the manuscript
 *An Ontology-Constrained Appraisal Bottleneck with Differentiable Axioms and Learnable ABoxes for Explainable Emotion
-Classification* (Huynh and Pham, under review). The preliminary lexicon-fusion system analysed in Section 4 of the
+Classification* (Huynh and Pham). The preliminary lexicon-fusion system analysed in Section 4 of the
 manuscript is the rest of this repository; `scripts/check_ontology_usage.py` reproduces its audit (Section 4.2).
 
 ## Contents
@@ -82,5 +82,5 @@ Annotators are identified only by codes (B, D: annotators; E1: adjudicator; E2: 
 
 ## Citation
 
-See `CITATION.cff`. A citable snapshot of each GitHub release is archived on Zenodo; the DOI is given in `CITATION.cff`
-and in the top-level `README.md`.
+See `CITATION.cff`. A citable snapshot of each GitHub release is archived on Zenodo; the DOI of each version is
+shown on its Zenodo record and in the Code and data availability statement of the manuscript.
