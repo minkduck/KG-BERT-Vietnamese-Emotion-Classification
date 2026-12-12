@@ -2,7 +2,7 @@
 
 Code, ontology files, annotations and run records for the manuscript
 *An Ontology-Constrained Appraisal Bottleneck with Differentiable Axioms and Learnable ABoxes for Explainable Emotion
-Classification* (Huynh and Pham, under review). The preliminary lexicon-fusion system analysed in Section 4 of the
+Classification* (Huynh and Pham). The preliminary lexicon-fusion system analysed in Section 4 of the
 manuscript is the rest of this repository; `scripts/check_ontology_usage.py` reproduces its audit (Section 4.2).
 
 ## Contents

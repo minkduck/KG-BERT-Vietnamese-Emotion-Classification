@@ -1,7 +1,6 @@
-# An Explainable Neuro-Symbolic PhoBERT–Ontology Framework for Vietnamese Emotion Classification
+# An Ontology-Constrained Appraisal Bottleneck with Differentiable Axioms and Learnable ABoxes for Explainable Emotion Classification
 
-Minh-Duc Huynh, Thi-Thu-Thuy Pham  
-Under review at the Journal of Intelligent Information Systems.
+Minh-Duc Huynh, Thi-Thu-Thuy Pham
 
 ---
 
@@ -10,7 +9,7 @@ Under review at the Journal of Intelligent Information Systems.
 The folder [`ocab/`](ocab/README.md) contains the code, the VEO-A ontology files (including the expert-revised TBoxes
 in OWL), the Vietnamese appraisal annotations with their guideline, and the run records of the follow-up manuscript
 *An Ontology-Constrained Appraisal Bottleneck with Differentiable Axioms and Learnable ABoxes for Explainable Emotion
-Classification* (Huynh and Pham, under review). That manuscript audits how the system in this repository uses its
+Classification* (Huynh and Pham). That manuscript audits how the system in this repository uses its
 ontology; the audit is reproduced by `python scripts/check_ontology_usage.py`. Each GitHub release is archived on
 Zenodo (see `CITATION.cff`).
 
