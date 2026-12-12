@@ -1,0 +1,38 @@
+{
+  "title": "KG-BERT Vietnamese Emotion Classification: PhoBERT–ontology fusion and OCAB (code, VEO-A ontology, appraisal annotations)",
+  "upload_type": "software",
+  "version": "2.0.0",
+  "description": "<p>Code and resources for Vietnamese emotion classification with an emotion ontology.</p><ul><li>The PhoBERT–ontology fusion system (RawGate) and its ontology (VEO v1), with <code>scripts/check_ontology_usage.py</code>, which audits how the system uses the ontology.</li><li>OCAB, an ontology-constrained appraisal bottleneck with differentiable TBox axioms and a learnable ABox (<code>ocab/</code>): library, Kaggle notebook, resource builder, run records.</li><li>VEO-A ontology files: the original TBox and the expert-revised TBox-R and TBox-R′ in JSON and OWL 2 (HermiT-consistent), SHACL shapes, the revised ABox with PROV-O provenance and the linguist-curated revisions.</li><li>Vietnamese appraisal annotations of 800 UIT-VSMEC comments (LLM silver labels; two human annotators and an adjudicated reference on 200 test comments), the annotation guideline, and two independent expert reviews of the TBox.</li></ul><p>UIT-VSMEC and UIT-VSFC belong to the UIT-NLP group and are subject to their terms.</p>",
+  "creators": [
+    {
+      "name": "Huynh, Minh-Duc",
+      "affiliation": "Department of Information Technology, Nha Trang University",
+      "orcid": "0009-0007-3462-7492"
+    },
+    {
+      "name": "Pham, Thi-Thu-Thuy",
+      "affiliation": "Department of Information Technology, Nha Trang University"
+    }
+  ],
+  "license": "MIT",
+  "keywords": [
+    "emotion classification",
+    "Vietnamese",
+    "ontology",
+    "OWL",
+    "appraisal theory",
+    "neuro-symbolic AI",
+    "concept bottleneck models",
+    "description logic",
+    "PhoBERT",
+    "UIT-VSMEC"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/minkduck/KG-BERT-Vietnamese-Emotion-Classification",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    }
+  ],
+  "language": "eng"
+}

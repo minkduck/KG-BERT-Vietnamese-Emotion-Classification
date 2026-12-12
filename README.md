@@ -5,6 +5,17 @@ Under review at the Journal of Intelligent Information Systems.
 
 ---
 
+## Follow-up work: OCAB (`ocab/`)
+
+The folder [`ocab/`](ocab/README.md) contains the code, the VEO-A ontology files (including the expert-revised TBoxes
+in OWL), the Vietnamese appraisal annotations with their guideline, and the run records of the follow-up manuscript
+*An Ontology-Constrained Appraisal Bottleneck with Differentiable Axioms and Learnable ABoxes for Explainable Emotion
+Classification* (Huynh and Pham, under review). That manuscript audits how the system in this repository uses its
+ontology; the audit is reproduced by `python scripts/check_ontology_usage.py`. Each GitHub release is archived on
+Zenodo (see `CITATION.cff`).
+
+---
+
 ## Overview & Experiment Groups
 
 This repository provides the official source code and ontology resources for our neuro-symbolic framework for Vietnamese emotion classification.
@@ -85,6 +96,11 @@ The experimental pipeline is organized into **5 evaluation groups**:
 │   ├── 03-lexicon-vs-ontology/         # Group 3: VnEmoLex vs. Ontology experiments
 │   ├── 04-final-model-comparison/      # Group 4: Re-implemented hybrid fusion baselines
 │   └── 05-shap-lime/                   # Group 5: Post-hoc SHAP & LIME explainability
+│
+├── scripts/
+│   └── check_ontology_usage.py   # Re-runs the ontology-usage audit of the OCAB manuscript (Section 4.2)
+│
+├── ocab/                         # Follow-up work (OCAB): code, ontology/TBox files, annotations, run records
 │
 └── results/
     ├── README.md                 # Documentation for experiment logs & reproduction status

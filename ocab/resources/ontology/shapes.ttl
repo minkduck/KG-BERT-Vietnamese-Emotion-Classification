@@ -1,0 +1,27 @@
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix veo: <https://github.com/minkduck/KG-BERT-Vietnamese-Emotion-Classification/veo-a#> .
+
+veo:EvocationShape a sh:NodeShape ;
+  sh:targetClass veo:Evocation ;
+  sh:property [ sh:path veo:fromLexiconEntry ; sh:minCount 1 ; sh:maxCount 1 ; sh:class veo:LexiconEntry ] ;
+  sh:property [ sh:path veo:toStimulus ; sh:minCount 1 ; sh:maxCount 1 ; sh:class veo:Stimulus ] ;
+  sh:property [ sh:path veo:confidenceScore ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:double ;
+                sh:minInclusive 0.0 ; sh:maxInclusive 1.0 ] ;
+  sh:property [ sh:path veo:evidenceType ; sh:minCount 1 ; sh:maxCount 1 ;
+                sh:in ( "VnEmoLex_Background" "Manual_Review" "Social_Lexicon_Import" "Legacy_Curated" ) ] .
+
+veo:LexiconEntryShape a sh:NodeShape ;
+  sh:targetClass veo:LexiconEntry ;
+  sh:property [ sh:path veo:hasContent ; sh:minCount 1 ; sh:datatype xsd:string ] ;
+  sh:property [ sh:path veo:baseIntensityScore ; sh:maxCount 1 ; sh:minInclusive 0.0 ; sh:maxInclusive 1.0 ] .
+
+veo:NegationCueShape a sh:NodeShape ;
+  sh:targetClass veo:NegationCue ;
+  sh:property [ sh:path veo:hasContent ; sh:minCount 1 ] ;
+  sh:property [ sh:path veo:negationScope ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:integer ; sh:minInclusive 1 ] .
+
+veo:StimulusShape a sh:NodeShape ;
+  sh:targetClass veo:Stimulus ;
+  sh:property [ sh:path veo:evokesAppraisal ; sh:class veo:Appraisal ] ;
+  sh:property [ sh:path veo:hasPolarity ; sh:maxCount 1 ; sh:class veo:Polarity ] .

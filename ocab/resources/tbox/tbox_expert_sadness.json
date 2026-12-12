@@ -1,0 +1,588 @@
+{
+ "concepts": [
+  "Pleasantness",
+  "Unpleasantness",
+  "GoalObstruction",
+  "Unfairness",
+  "Dangerousness",
+  "LowPredictability",
+  "Suddenness",
+  "Unpredictability",
+  "Loss",
+  "Pos",
+  "Neg",
+  "LowIntensity",
+  "MediumIntensity",
+  "HighIntensity"
+ ],
+ "appraisals": [
+  "Pleasantness",
+  "Unpleasantness",
+  "GoalObstruction",
+  "Unfairness",
+  "Dangerousness",
+  "LowPredictability",
+  "Suddenness",
+  "Unpredictability",
+  "Loss"
+ ],
+ "emotions": [
+  "Anger",
+  "Disgust",
+  "Fear",
+  "Happiness",
+  "Sadness",
+  "Surprise",
+  "Neutral"
+ ],
+ "definitions": {
+  "Anger": [
+   "and",
+   [
+    "C",
+    "Neg"
+   ],
+   [
+    "or",
+    [
+     "C",
+     "GoalObstruction"
+    ],
+    [
+     "C",
+     "Unfairness"
+    ]
+   ]
+  ],
+  "Disgust": [
+   "and",
+   [
+    "C",
+    "Neg"
+   ],
+   [
+    "C",
+    "Unpleasantness"
+   ]
+  ],
+  "Fear": [
+   "and",
+   [
+    "C",
+    "Neg"
+   ],
+   [
+    "or",
+    [
+     "C",
+     "Dangerousness"
+    ],
+    [
+     "C",
+     "LowPredictability"
+    ]
+   ]
+  ],
+  "Happiness": [
+   "and",
+   [
+    "C",
+    "Pos"
+   ],
+   [
+    "C",
+    "Pleasantness"
+   ]
+  ],
+  "Sadness": [
+   "and",
+   [
+    "C",
+    "Neg"
+   ],
+   [
+    "or",
+    [
+     "C",
+     "Loss"
+    ],
+    [
+     "C",
+     "GoalObstruction"
+    ]
+   ]
+  ],
+  "Surprise": [
+   "or",
+   [
+    "C",
+    "Suddenness"
+   ],
+   [
+    "C",
+    "Unpredictability"
+   ]
+  ],
+  "Neutral": [
+   "and",
+   [
+    "not",
+    [
+     "C",
+     "Pos"
+    ]
+   ],
+   [
+    "not",
+    [
+     "C",
+     "Neg"
+    ]
+   ]
+  ]
+ },
+ "subsumptions": [
+  [
+   "Pleasantness",
+   "Pos"
+  ],
+  [
+   "Unpleasantness",
+   "Neg"
+  ],
+  [
+   "GoalObstruction",
+   "Neg"
+  ],
+  [
+   "Unfairness",
+   "Neg"
+  ],
+  [
+   "Dangerousness",
+   "Neg"
+  ],
+  [
+   "Loss",
+   "Neg"
+  ]
+ ],
+ "disjointness": [
+  [
+   "Pos",
+   "Neg"
+  ],
+  [
+   "Pleasantness",
+   "Unpleasantness"
+  ],
+  [
+   "LowIntensity",
+   "MediumIntensity"
+  ],
+  [
+   "LowIntensity",
+   "HighIntensity"
+  ],
+  [
+   "MediumIntensity",
+   "HighIntensity"
+  ]
+ ],
+ "valence_of": {
+  "Anger": "Neg",
+  "Disgust": "Neg",
+  "Fear": "Neg",
+  "Sadness": "Neg",
+  "Happiness": "Pos",
+  "Surprise": null,
+  "Neutral": "none"
+ },
+ "goemotions_labels": [
+  "admiration",
+  "amusement",
+  "anger",
+  "annoyance",
+  "approval",
+  "caring",
+  "confusion",
+  "curiosity",
+  "desire",
+  "disappointment",
+  "disapproval",
+  "disgust",
+  "embarrassment",
+  "excitement",
+  "fear",
+  "gratitude",
+  "grief",
+  "joy",
+  "love",
+  "nervousness",
+  "optimism",
+  "pride",
+  "realization",
+  "relief",
+  "remorse",
+  "sadness",
+  "surprise",
+  "neutral"
+ ],
+ "goemotions_ekman": {
+  "Anger": [
+   "anger",
+   "annoyance",
+   "disapproval"
+  ],
+  "Disgust": [
+   "disgust"
+  ],
+  "Fear": [
+   "fear",
+   "nervousness"
+  ],
+  "Happiness": [
+   "joy",
+   "amusement",
+   "approval",
+   "excitement",
+   "gratitude",
+   "love",
+   "optimism",
+   "relief",
+   "pride",
+   "admiration",
+   "desire",
+   "caring"
+  ],
+  "Sadness": [
+   "sadness",
+   "disappointment",
+   "embarrassment",
+   "grief",
+   "remorse"
+  ],
+  "Surprise": [
+   "surprise",
+   "realization",
+   "confusion",
+   "curiosity"
+  ],
+  "Neutral": [
+   "neutral"
+  ]
+ },
+ "vigoemotions_id2label": [
+  "amusement",
+  "excitement",
+  "joy",
+  "love",
+  "desire",
+  "optimism",
+  "caring",
+  "pride",
+  "admiration",
+  "gratitude",
+  "relief",
+  "approval",
+  "realization",
+  "surprise",
+  "curiosity",
+  "confusion",
+  "fear",
+  "nervousness",
+  "remorse",
+  "embarrassment",
+  "disappointment",
+  "sadness",
+  "grief",
+  "disgust",
+  "anger",
+  "annoyance",
+  "disapproval",
+  "neutral"
+ ],
+ "dataset_labels": {
+  "uit-vsmec": {
+   "labels": [
+    "Anger",
+    "Disgust",
+    "Enjoyment",
+    "Fear",
+    "Other",
+    "Sadness",
+    "Surprise"
+   ],
+   "formulas": {
+    "Anger": [
+     "E",
+     "Anger"
+    ],
+    "Disgust": [
+     "E",
+     "Disgust"
+    ],
+    "Enjoyment": [
+     "E",
+     "Happiness"
+    ],
+    "Fear": [
+     "E",
+     "Fear"
+    ],
+    "Sadness": [
+     "E",
+     "Sadness"
+    ],
+    "Surprise": [
+     "E",
+     "Surprise"
+    ],
+    "Other": [
+     "and",
+     [
+      "not",
+      [
+       "E",
+       "Anger"
+      ]
+     ],
+     [
+      "not",
+      [
+       "E",
+       "Disgust"
+      ]
+     ],
+     [
+      "not",
+      [
+       "E",
+       "Fear"
+      ]
+     ],
+     [
+      "not",
+      [
+       "E",
+       "Happiness"
+      ]
+     ],
+     [
+      "not",
+      [
+       "E",
+       "Sadness"
+      ]
+     ],
+     [
+      "not",
+      [
+       "E",
+       "Surprise"
+      ]
+     ]
+    ]
+   },
+   "other_as_neutral": [
+    "E",
+    "Neutral"
+   ],
+   "valence": {
+    "Anger": "Neg",
+    "Disgust": "Neg",
+    "Fear": "Neg",
+    "Sadness": "Neg",
+    "Enjoyment": "Pos",
+    "Surprise": null,
+    "Other": null
+   }
+  },
+  "uit-vsfc": {
+   "labels": [
+    "negative",
+    "neutral",
+    "positive"
+   ],
+   "formulas": {
+    "negative": [
+     "and",
+     [
+      "C",
+      "Neg"
+     ],
+     [
+      "not",
+      [
+       "C",
+       "Pos"
+      ]
+     ]
+    ],
+    "neutral": [
+     "and",
+     [
+      "not",
+      [
+       "C",
+       "Pos"
+      ]
+     ],
+     [
+      "not",
+      [
+       "C",
+       "Neg"
+      ]
+     ]
+    ],
+    "positive": [
+     "and",
+     [
+      "C",
+      "Pos"
+     ],
+     [
+      "not",
+      [
+       "C",
+       "Neg"
+      ]
+     ]
+    ]
+   },
+   "valence": {
+    "negative": "Neg",
+    "positive": "Pos",
+    "neutral": "none"
+   }
+  },
+  "crowd-envent": {
+   "emotion_map": {
+    "anger": "Anger",
+    "disgust": "Disgust",
+    "fear": "Fear",
+    "joy": "Happiness",
+    "sadness": "Sadness",
+    "surprise": "Surprise",
+    "no-emotion": "Neutral",
+    "no_emotion": "Neutral",
+    "noemo": "Neutral"
+   },
+   "appraisal_map": {
+    "Pleasantness": [
+     [
+      "pleasantness",
+      1
+     ]
+    ],
+    "Unpleasantness": [
+     [
+      "unpleasantness",
+      1
+     ]
+    ],
+    "GoalObstruction": [
+     [
+      "goal_support",
+      -1
+     ]
+    ],
+    "Unfairness": [
+     [
+      "other_responsblt",
+      1
+     ],
+     [
+      "social_norms",
+      1
+     ]
+    ],
+    "Dangerousness": [
+     [
+      "urgency",
+      1
+     ],
+     [
+      "self_control",
+      -1
+     ]
+    ],
+    "LowPredictability": [
+     [
+      "predict_conseq",
+      -1
+     ]
+    ],
+    "Suddenness": [
+     [
+      "suddenness",
+      1
+     ]
+    ],
+    "Unpredictability": [
+     [
+      "predict_event",
+      -1
+     ]
+    ],
+    "Loss": [
+     [
+      "goal_support",
+      -1
+     ],
+     [
+      "accept_conseq",
+      -1
+     ]
+    ]
+   },
+   "note": "Proposed correspondence (Table 8). A rating r in 1..5 is binarised as r>=4 -> 1, r<=2 -> 0, 3 -> masked; reversed dimensions use 6-r. Multi-dimension rows are averaged before binarisation. Column names are matched case-insensitively with partial matching; check the printed mapping."
+  }
+ },
+ "revision": {
+  "name": "TBox-R-sadness",
+  "base": "VEO-A TBox as used in the main experiments (tbox.json)",
+  "date": "2026-12-10",
+  "source": [
+   "annotation/tbox_review_N1.csv",
+   "annotation/tbox_review_N2.csv",
+   "annotation/tbox_review_synthesis.csv"
+  ],
+  "rule": "change an axiom only when both experts asked for a change and agree on its content",
+  "changes": [
+   "Sadness ⊑ Neg ⊓ ∃app.(Loss ⊔ GoalObstruction) (was Neg ⊓ ∃app.Loss)"
+  ],
+  "documentation_only": [
+   "Enjoyment skos:closeMatch Happiness (was skos:exactMatch); the operational one-to-one label mapping is kept",
+   "revised glosses (see glosses_v2); the existing human and LLM annotations used the original glosses",
+   "Pos ⊓ Neg ⊑ ⊥ kept: both experts accept it for a single-valued dominant valence, which is how valence was annotated"
+  ],
+  "glosses_v2": {
+   "Unpleasantness": {
+    "en": "the object, person or behaviour itself is aversive to the writer (revulsion, physical or moral disgust); an event that is merely negative does not count",
+    "vi": "Bản thân đối tượng, người hay hành vi gây ác cảm cho người viết (ghê, tởm, ghê tởm thể chất hoặc đạo đức); sự việc chỉ đơn thuần tiêu cực thì không tính"
+   },
+   "Unfairness": {
+    "en": "the writer judges that an agent (person, group or institution) acted wrongly or unfairly or violated a right or norm; an adverse outcome alone does not count",
+    "vi": "Người viết đánh giá một tác nhân (người, nhóm hay cơ chế) đã làm sai trái, bất công hoặc vi phạm quyền/chuẩn mực; kết quả bất lợi đơn thuần không tính"
+   },
+   "Dangerousness": {
+    "en": "the writer perceives a threat to themselves or to people or things they value (safety, health, wellbeing); urgency alone does not count",
+    "vi": "Người viết cảm nhận mối đe doạ với bản thân hoặc người, vật họ coi trọng (an toàn, sức khoẻ, đời sống); tính cấp bách đơn thuần không tính"
+   },
+   "LowPredictability": {
+    "en": "the writer is uncertain how the consequences will unfold; worry is a frequent cue but not required",
+    "vi": "Người viết không chắc hậu quả, diễn biến sắp tới sẽ ra sao; lo lắng là dấu hiệu thường gặp nhưng không bắt buộc"
+   },
+   "Loss": {
+    "en": "the writer has lost, or sees diminished, a person, relationship, opportunity, possession or state they value; the loss need not be permanent",
+    "vi": "Người viết mất hoặc bị suy giảm người, mối quan hệ, cơ hội, tài sản hay trạng thái có giá trị; không nhất thiết vĩnh viễn"
+   },
+   "Pos/Neg": {
+    "en": "dominant valence of the writer, single-valued (at most one of Pos, Neg), as in the annotation guideline",
+    "vi": "valence chủ đạo của người viết, đơn trị (tối đa một trong Pos, Neg), như hướng dẫn gán nhãn"
+   }
+  }
+ }
+}
