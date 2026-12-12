@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Duyệt sửa đổi ABox</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, careful, a coder's worksheet. IDEA: an annotation card on a desk, one comment at a time.
+   PICTURE: the comment itself, large, with its label chips under it. COLOUR: paper white, deep ink green, one marigold accent.
+   TYPE: Be Vietnam Pro throughout (Vietnamese diacritics). LAYOUT: one centred column; progress strip on top; tools below. */
+:root{color-scheme:light dark;--bg:light-dark(#fbfaf6,#101614);--card:light-dark(#ffffff,#18211e);--ink:light-dark(#11261f,#e8efe9);--mute:light-dark(#5d6b65,#9aaba3);--line:light-dark(#dfe3dc,#2b3833);--deep:light-dark(#0f4c3a,#7fd1b0);--on:light-dark(#0f4c3a,#2f8f6d);--onink:#fff;--acc:light-dark(#f2a900,#ffc53d);--unsure:light-dark(#fff1c7,#4a3d12);--warn:light-dark(#a3361b,#ff9b7d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);padding:8px 14px}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:10px max(4vw,14px)}
+.top .row{max-width:880px;margin:0 auto;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between}
+.top h1{font-size:17px;margin:0;font-weight:700}
+.prog{height:6px;background:var(--line);border-radius:99px;overflow:hidden;max-width:880px;margin:8px auto 0}
+.prog i{display:block;height:100%;width:0;background:var(--deep);transition:width .3s}
+.stat{font-size:14px;color:var(--mute);display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--mute);margin-right:5px}
+.dot.ok{background:#2f9e6a}.dot.busy{background:var(--acc)}.dot.loc{background:var(--warn)}
+</style>
+<header class="top">
+  <div class="row">
+    <h1>Duyệt sửa đổi từ điển cảm xúc (ABox) · <span id="ntot">0</span> mục</h1>
+    <div class="stat"><span id="done">0 xong</span><span><span class="dot" id="sdot"></span><span id="save">Đang kết nối…</span></span></div>
+  </div>
+  <div class="prog"><i id="bar"></i></div>
+</header>
+<style>
+main{max-width:880px;margin:0 auto;padding:18px max(4vw,14px) 60px}
+.intro{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:16px}
+.intro p{margin:6px 0}.intro label{font-weight:600}
+.intro input{width:7em;min-height:44px;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);font-size:16px;text-transform:uppercase}
+details.guide{margin-top:10px}details.guide summary{cursor:pointer;font-weight:600;min-height:32px}
+.gt{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}.gt td{border-top:1px solid var(--line);padding:6px 4px;vertical-align:top}.gt td:first-child{font-weight:600;white-space:nowrap;padding-right:10px}
+.small{font-size:13px;color:var(--mute)}
+</style>
+<main>
+<section class="intro" id="intro">
+  <p><label for="code">Mã chuyên gia</label> <input id="code" maxlength="8" placeholder="nhập mã" autocomplete="off"> <button id="startb">Bắt đầu / tiếp tục</button> <span class="small" id="codeinfo">Mỗi mã có bảng duyệt riêng. Ví dụ E1.</span></p>
+  <p>Từ điển cảm xúc tiếng Việt của mô hình gắn mỗi từ với một cảm xúc kèm <b>độ tin cậy gốc</b> (0–1), lấy từ các nguồn từ điển. Khi huấn luyện trên tập UIT-VSMEC, mô hình đã tự điều chỉnh độ tin cậy của <span id="nitems2">0</span> mục (thay đổi ít nhất 0,05). Với mỗi mục, hãy cho biết <b>giá trị mới có hợp lý hơn với cách dùng từ đó trong bình luận mạng xã hội tiếng Việt hay không</b>.</p>
+  <ul class="small">
+    <li><b>Chấp nhận giá trị mới</b>: từ này đúng là gợi cảm xúc đó mạnh hơn (nếu tăng) hoặc yếu hơn (nếu giảm) so với giá trị gốc, ví dụ vì từ thường mang nghĩa khác.</li>
+    <li><b>Giữ giá trị gốc</b>: thay đổi không hợp lý về mặt ngôn ngữ, chẳng hạn mô hình học theo một chủ đề ngẫu nhiên trong dữ liệu.</li>
+    <li><b>Không chắc</b>: được tính như giữ giá trị gốc.</li>
+  </ul>
+  <p class="small">Các ví dụ và phân bố nhãn lấy từ tập huấn luyện (không dùng tập kiểm tra). Nhãn là cảm xúc của cả bình luận, không phải của riêng từ được tô đậm, nên chỉ để tham khảo. Công việc được lưu tự động trong trình duyệt; khi xong bấm "Tải file CSV" ở cuối trang và gửi cho người phụ trách. Phím tắt: A chấp nhận · G giữ gốc · K không chắc · ← → chuyển mục.</p>
+</section>
+<style>
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:clamp(16px,3vw,28px);box-shadow:0 1px 0 var(--line)}
+.meta{display:flex;justify-content:space-between;gap:8px;color:var(--mute);font-size:14px;flex-wrap:wrap}
+.badge{font-weight:600;color:var(--deep)}
+.text{font-size:clamp(20px,2.6vw,26px);line-height:1.45;margin:14px 0 18px;overflow-wrap:anywhere;font-weight:500}
+.grp{margin:16px 0 0}.grp h2{font-size:14px;margin:0 0 8px;color:var(--mute);font-weight:600}
+.chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:8px}
+.chip{display:flex;gap:10px;align-items:flex-start;text-align:left;padding:9px 12px;border-radius:12px;background:var(--bg);border:1px solid var(--line);min-height:52px}
+.chip .k{flex:none;font-size:12px;width:22px;height:22px;border-radius:6px;border:1px solid var(--line);display:grid;place-items:center;color:var(--mute);margin-top:2px}
+.chip b{display:block;font-weight:600;font-size:15px}.chip small{display:block;color:var(--mute);font-size:13px;line-height:1.35}
+.chip[data-v="1"]{background:var(--on);border-color:var(--on);color:var(--onink)}.chip[data-v="1"] small,.chip[data-v="1"] .k{color:#dff3ea;border-color:#ffffff55}
+.chip[data-v="?"]{background:var(--unsure);border-color:var(--acc)}
+.seg{display:flex;flex-wrap:wrap;gap:8px}.seg button{flex:1 1 120px}
+.seg button[aria-pressed=true]{background:var(--on);border-color:var(--on);color:var(--onink);font-weight:600}
+.seg button.u[aria-pressed=true]{background:var(--unsure);color:var(--ink);border-color:var(--acc)}
+.note{width:100%;min-height:44px;margin-top:14px;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);font-size:16px;resize:vertical}
+.nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px;align-items:center}
+.nav .go{background:var(--deep);color:var(--onink);border-color:var(--deep);font-weight:700;flex:1 1 220px}
+.msg{color:var(--warn);font-size:14px;min-height:22px;margin-top:6px}
+.card{position:relative}
+.card.locked > :not(.lockmsg),.map.locked{opacity:.35;pointer-events:none;filter:grayscale(.6)}
+.lockmsg{display:none}
+.card.locked .lockmsg{display:flex;position:absolute;inset:0;z-index:5;align-items:flex-start;justify-content:center;padding:56px 16px}
+.lockbox{background:var(--card);border:2px solid var(--deep);border-radius:14px;padding:18px 22px;max-width:460px;text-align:center;box-shadow:0 8px 28px rgba(0,0,0,.12)}
+.lockbox p{margin:0 0 12px}
+#startb,#lockb{background:var(--deep);color:var(--onink);border-color:var(--deep);font-weight:600}
+</style>
+<style>
+.word{font-size:clamp(26px,3.4vw,34px);font-weight:700;margin:12px 0 2px}
+.word .arr{color:var(--mute);font-weight:500;margin:0 8px}
+.word .em{color:var(--deep)}
+.sub{color:var(--mute);font-size:14px}
+.kv{display:grid;grid-template-columns:auto 1fr auto;gap:6px 12px;align-items:center;margin:14px 0 4px;font-size:15px}
+.kv .bar{height:12px;border-radius:99px;background:var(--line);overflow:hidden}.kv .bar i{display:block;height:100%;background:var(--mute)}
+.kv .bar.new i{background:var(--deep)}
+.kv b{font-variant-numeric:tabular-nums}
+.chg{font-weight:600}.chg.up{color:#2f7d4f}.chg.down{color:var(--warn)}
+.dist{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px}
+.dist th,.dist td{padding:4px 4px;border-top:1px solid var(--line);text-align:right;font-variant-numeric:tabular-nums}.dist th:first-child,.dist td:first-child{text-align:left}
+.dist tr.hl td{font-weight:700}
+.ex{list-style:none;padding:0;margin:6px 0 0}.ex li{padding:7px 10px;border:1px solid var(--line);border-radius:10px;margin-top:6px;background:var(--bg);font-size:15px;overflow-wrap:anywhere}
+.ex mark{background:var(--unsure);color:inherit;padding:0 3px;border-radius:4px;font-weight:700}
+.ex .lb{float:right;margin-left:8px;font-size:12px;border:1px solid var(--line);border-radius:99px;padding:0 8px;color:var(--mute);background:var(--card)}
+.ex .ng{font-size:12px;color:var(--warn);margin-left:6px}
+.dec .seg button{flex:1 1 180px}
+</style>
+<section class="card locked" id="card" aria-live="polite">
+  <div class="lockmsg"><div class="lockbox"><p id="lockt"><b>Bước 1:</b> nhập mã chuyên gia của bạn vào ô ở phía trên (ví dụ E1).<br><b>Bước 2:</b> bấm nút dưới đây để mở bảng duyệt.</p><button id="lockb">Bắt đầu / tiếp tục</button></div></div>
+  <div class="meta"><span><span class="badge" id="pos">Mục 1</span> · <span id="iid"></span></span><span id="st"></span></div>
+  <div class="word" id="word"></div>
+  <div class="sub" id="evt"></div>
+  <div class="kv" id="kv"></div>
+  <div class="grp"><h2 id="disth">Nhãn cảm xúc của các bình luận huấn luyện chứa từ này</h2><table class="dist" id="dist"></table></div>
+  <div class="grp"><h2>Ví dụ trong tập huấn luyện</h2><ul class="ex" id="ex"></ul></div>
+  <div class="grp dec"><h2>Quyết định</h2><div class="seg" id="dec"></div></div>
+  <textarea class="note" id="note" placeholder="Ghi chú (tuỳ chọn), ví dụ lý do hoặc giá trị bạn cho là đúng"></textarea>
+  <div class="msg" id="msg"></div>
+  <div class="nav"><button id="prev">← Mục trước</button><button class="go" id="next">Lưu và sang mục tiếp</button><button id="skip">Mục sau →</button></div>
+</section>
+<style>
+.map{margin-top:18px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.map h2,.out h2{font-size:15px;margin:0 0 10px}
+.cells{display:grid;grid-template-columns:repeat(auto-fill,minmax(34px,1fr));gap:4px}
+.cells button{min-height:34px;padding:0;font-size:12px;border-radius:6px;background:var(--bg)}
+.cells button.d{background:var(--deep);color:var(--onink);border-color:var(--deep)}
+.cells button.p{border-color:var(--acc);border-width:2px}
+.cells button.cur{outline:3px solid var(--acc)}
+.out{margin-top:18px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.out .seg button{flex:0 1 auto}
+.own table{width:100%;border-collapse:collapse;font-size:14px}.own td,.own th{text-align:left;padding:6px 4px;border-top:1px solid var(--line)}.own td.n{text-align:right;white-space:nowrap}
+</style>
+<section class="map locked" id="mapsec"><h2>Tất cả các mục <span class="small">(xếp theo mức thay đổi giảm dần · xanh đậm: đã lưu · viền vàng: đã chọn nhưng chưa lưu)</span></h2><div class="cells" id="cells"></div></section>
+<section class="out" id="out">
+  <h2>Kết quả</h2>
+  <p class="small">File CSV <code>abox_revisions_curated.csv</code> gồm mọi mục, với quyết định accept (chấp nhận), reject (giữ gốc), unsure (không chắc) hoặc để trống nếu chưa duyệt. Có thể tải khi chưa xong để gửi một phần.</p>
+  <div class="seg"><button id="dl">Tải file CSV</button><button id="cp">Sao chép CSV</button></div>
+  <p class="small" id="outmsg"></p>
+  <div class="own" id="own" hidden><h2>Người phụ trách: các bản duyệt đã lưu</h2><table><thead><tr><th>Mã</th><th>Đã xong</th><th>Cập nhật</th><th></th></tr></thead><tbody id="ownrows"></tbody></table></div>
+</section>
+</main>
+
+<script id="items" type="application/json">__ITEMS__</script>
+<script>
+{
+const DATA = JSON.parse(document.getElementById('items').textContent);
+const ITEMS = DATA.items, N = ITEMS.length, LABS = DATA.labels, PRIOR = DATA.prior;
+const VI = {Enjoyment:'Vui thích', Happiness:'Vui thích', Sadness:'Buồn', Anger:'Tức giận', Fear:'Sợ hãi', Disgust:'Ghê tởm', Surprise:'Ngạc nhiên', Other:'Khác'};
+const EVT = {VnEmoLex_Background:'Từ điển nền VnEmoLex (tự động)', Social_Lexicon_Import:'Từ điển mạng xã hội (nhập ngoài)', Manual_Review:'Đã duyệt thủ công', Legacy_Curated:'Danh sách cũ đã duyệt'};
+const DEC = [['accept','Chấp nhận giá trị mới','A'],['reject','Giữ giá trị gốc','G'],['unsure','Không chắc','K']];
+const $ = id => document.getElementById(id);
+const f2 = x => x.toFixed(2).replace('.', ',');
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const target = x => x.em === '(valence only)' ? (x.val === 'pos' ? 'cảm xúc tích cực (chung)' : 'cảm xúc tiêu cực (chung)') : (VI[x.em] || x.em);
+$('ntot').textContent = N; $('nitems2').textContent = N;
+const LKEY = c => 'ocab-curate-v1:' + c;
+let S = {code:'', cur:0, items:{}, updated:0};
+let db = null, uid = null, user = null, downloads = null, mode = 'local', canWrite = false, srvDoc = null;
+function loadCode(c){ let o = null; try{ const t = localStorage.getItem(LKEY(c)); if(t) o = JSON.parse(t); }catch(e){}
+  return {code:c, cur:(o && o.cur) || 0, items:(o && o.items) || {}, updated:(o && o.updated) || 0}; }
+function saveLocal(){ if(!S.code) return; try{ localStorage.setItem(LKEY(S.code), JSON.stringify(S)); }catch(e){} }
+const it = k => S.items[k] || (S.items[k] = {c:'', n:'', d:0});
+const nDone = () => ITEMS.filter(x => S.items[x.id] && S.items[x.id].d).length;
+$('dec').innerHTML = DEC.map(([v,l,k]) => `<button data-v="${v}" class="${v==='unsure'?'u':''}" aria-pressed="false">${l} <span class="small">(${k})</span></button>`).join('');
+$('cells').innerHTML = ITEMS.map((x,i) => `<button data-i="${i}" aria-label="Mục ${i+1}: ${esc(x.w)}">${i+1}</button>`).join('');
+
+function render(){
+  const x = ITEMS[S.cur], r = it(x.id), up = x.t > x.k;
+  $('pos').textContent = `Mục ${S.cur+1}/${N}`; $('iid').textContent = x.id; $('st').textContent = r.d ? '✓ đã lưu' : 'chưa lưu';
+  $('word').innerHTML = `«${esc(x.w)}»<span class="arr">→</span><span class="em">${esc(target(x))}</span>`;
+  $('evt').textContent = 'Nguồn: ' + (EVT[x.ev] || x.ev);
+  $('kv').innerHTML = `<span>Độ tin cậy gốc</span><span class="bar"><i style="width:${100*x.k}%"></i></span><b>${f2(x.k)}</b>`
+    + `<span>Mô hình học được</span><span class="bar new"><i style="width:${100*x.t}%"></i></span><b>${f2(x.t)} <span class="small">± ${f2(x.sd)}</span></b>`
+    + `<span></span><span class="chg ${up ? 'up' : 'down'}">${up ? 'Tăng' : 'Giảm'} ${f2(Math.abs(x.t - x.k))} (trung bình 5 lần huấn luyện)</span><span></span>`;
+  $('disth').textContent = `Nhãn cảm xúc của ${x.n} bình luận huấn luyện chứa từ này` + (x.nneg ? ` (${x.nneg} lần đi sau từ phủ định)` : '');
+  const hl = x.em === '(valence only)' ? '' : (x.em === 'Happiness' ? 'Enjoyment' : x.em);
+  $('dist').innerHTML = '<tr><th></th>' + LABS.map(l => `<th>${VI[l]}</th>`).join('') + '</tr>'
+    + '<tr class="hl"><td>Bình luận chứa từ</td>' + x.dist.map((v,i) => `<td>${v.toFixed(0)}%</td>`).join('') + '</tr>'
+    + '<tr><td>Toàn tập huấn luyện</td>' + PRIOR.map(v => `<td>${v.toFixed(0)}%</td>`).join('') + '</tr>';
+  $('ex').innerHTML = x.ex.length ? x.ex.map(([a,m,b,l,ng]) => `<li><span class="lb">${VI[l] || l}</span>${esc(a)} <mark>${esc(m)}</mark> ${esc(b)}${ng ? '<span class="ng">(sau từ phủ định)</span>' : ''}</li>`).join('') : '<li class="small">Không có ví dụ.</li>';
+  document.querySelectorAll('#dec button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === r.c)));
+  $('note').value = r.n || ''; $('msg').textContent = '';
+  $('prev').disabled = S.cur === 0; $('skip').disabled = S.cur === N-1;
+  stats();
+}
+function stats(){
+  const d = nDone(); $('done').textContent = `${d}/${N} xong`; $('bar').style.width = (100*d/N)+'%';
+  document.querySelectorAll('#cells button').forEach(b => { const r = S.items[ITEMS[+b.dataset.i].id];
+    b.className = (r && r.d ? 'd' : (r && !r.d && r.c ? 'p' : '')) + (+b.dataset.i === S.cur ? ' cur' : ''); });
+}
+function changed(){ if(!S.code) return; S.updated = Date.now(); saveLocal(); schedule(); render(); }
+function choose(v){ if(!S.code) return; const r = it(ITEMS[S.cur].id); r.c = v; r.d = 0; changed(); }
+function go(i){ S.cur = Math.max(0, Math.min(N-1, i)); saveLocal(); render(); window.scrollTo({top:0}); }
+function commit(){
+  if(!S.code){ $('msg').textContent = 'Nhập mã chuyên gia ở đầu trang trước.'; $('code').focus(); return; }
+  const r = it(ITEMS[S.cur].id);
+  if(!r.c){ $('msg').textContent = 'Chọn một quyết định: Chấp nhận giá trị mới, Giữ giá trị gốc hoặc Không chắc.'; return; }
+  r.d = 1; S.updated = Date.now(); saveLocal(); schedule();
+  const nxt = ITEMS.findIndex((y,i) => i > S.cur && !(S.items[y.id] && S.items[y.id].d));
+  go(nxt >= 0 ? nxt : Math.min(N-1, S.cur+1));
+}
+$('dec').addEventListener('click', e => { const b = e.target.closest('button'); if(b) choose(b.dataset.v); });
+$('cells').addEventListener('click', e => { const b = e.target.closest('button'); if(b) go(+b.dataset.i); });
+$('prev').onclick = () => go(S.cur-1); $('skip').onclick = () => go(S.cur+1); $('next').onclick = commit;
+$('note').addEventListener('input', () => { if(!S.code) return; it(ITEMS[S.cur].id).n = $('note').value; S.updated = Date.now(); saveLocal(); schedule(); });
+function setCode(){
+  const c = $('code').value.trim().toUpperCase().replace(/[^A-Z0-9_-]/g,'');
+  if(!c){ $('codeinfo').textContent = 'Nhập mã của bạn (ví dụ E1) rồi bấm Bắt đầu.'; return; }
+  if(c === S.code) return;
+  saveLocal(); S = loadCode(c);
+  const sv = srvDoc && srvDoc.by_code && srvDoc.by_code[c];
+  if(sv && (sv.updated||0) > (S.updated||0)){ S.items = JSON.parse(JSON.stringify(sv.items || {})); S.updated = sv.updated; }
+  $('code').value = c; $('card').classList.remove('locked'); $('mapsec').classList.remove('locked');
+  const d = nDone();
+  $('codeinfo').textContent = d ? `Tiếp tục bảng duyệt của mã ${c}: đã xong ${d}/${N} mục.` : `Bảng duyệt mới của mã ${c}.`;
+  if(!d) S.cur = 0;
+  saveLocal(); render();
+}
+$('startb').onclick = setCode;
+$('lockb').onclick = () => { if(!$('code').value.trim()){ $('code').focus(); $('lockt').innerHTML = '<b>Chưa có mã.</b> Hãy nhập mã chuyên gia của bạn vào ô ở phía trên (ví dụ E1), rồi bấm lại nút này.'; return; } setCode(); };
+$('code').addEventListener('change', setCode);
+$('code').addEventListener('input', () => { const c = $('code').value.trim().toUpperCase(); if(c && !S.code) $('lockb').textContent = 'Bắt đầu với mã ' + c; });
+$('code').addEventListener('keydown', e => { if(e.key === 'Enter'){ e.preventDefault(); setCode(); } });
+document.addEventListener('keydown', e => {
+  if(e.target.matches('input,textarea') || e.ctrlKey || e.metaKey || e.altKey || !S.code) return;
+  const k = e.key.toLowerCase();
+  if(k === 'a') choose('accept'); else if(k === 'g') choose('reject'); else if(k === 'k') choose('unsure');
+  else if(k === 'enter') commit(); else if(k === 'arrowleft') go(S.cur-1); else if(k === 'arrowright') go(S.cur+1); else return;
+  e.preventDefault();
+});
+
+// ---- CSV read by ocab (stats.abox_export): column curator_decision = accept / reject / unsure / blank
+const q = s => '"' + String(s).replace(/"/g,'""') + '"';
+function toCSV(st){
+  const head = ['evocation','lexical_entry','emotion','evidence_type','kappa','theta','curator_decision','curator','ghi_chu'].join(',');
+  const rows = ITEMS.map(x => { const r = st.items[x.id] || {}; const dec = r.d ? r.c : '';
+    return [x.id, q(x.w), q(x.em), x.ev, x.k, x.t, dec, st.code || '', q(r.n || '')].join(','); });
+  return '\ufeff' + head + '\n' + rows.join('\n') + '\n';
+}
+async function offer(st, msgEl){
+  const name = 'abox_revisions_curated.csv', csv = toCSV(st);
+  if(downloads){ try{ await downloads.save({filename:name, data:csv}); msgEl.textContent = `Đã tạo ${name}.`; return; }catch(e){ msgEl.textContent = 'Trình duyệt không tải được – dùng nút Sao chép CSV.'; return; } }
+  msgEl.textContent = 'Trang này không tải file được – dùng nút Sao chép CSV rồi dán vào một file .csv.';
+}
+async function copy(st, msgEl){ try{ await navigator.clipboard.writeText(toCSV(st)); msgEl.textContent = 'Đã sao chép. Dán vào Notepad và lưu thành abox_revisions_curated.csv (UTF-8).'; }catch(e){ msgEl.textContent = 'Không sao chép được trong trình duyệt này.'; } }
+$('dl').onclick = () => offer(S, $('outmsg')); $('cp').onclick = () => copy(S, $('outmsg'));
+
+// ---- server save (only for viewers who may write; public viewers keep the copy in their browser)
+function status(cls, t){ $('sdot').className = 'dot ' + cls; $('save').textContent = t; }
+let timer = null, writing = false, dirty = false;
+function schedule(){ if(!S.code) return; if(mode !== 'server'){ status('loc', 'Lưu trong trình duyệt này – nhớ tải CSV khi xong'); return; } dirty = true; status('busy', 'Đang lưu…'); clearTimeout(timer); timer = setTimeout(flush, 1200); }
+function body(){ return {code:S.code, updated:S.updated || Date.now(), n_done:nDone(), items:JSON.parse(JSON.stringify(S.items))}; }
+async function flush(){
+  if(writing || !dirty) return; writing = true; dirty = false;
+  try{ srvDoc = srvDoc || {by_code:{}}; srvDoc.by_code = Object.assign({}, srvDoc.by_code, {[S.code]: body()}); srvDoc.updated = Date.now();
+       await db.doc('cur/' + uid).set(srvDoc); status('ok', 'Đã lưu lên máy chủ ' + new Date().toLocaleTimeString('vi-VN',{hour:'2-digit',minute:'2-digit'})); }
+  catch(e){ if(e && e.code === 'invalid_argument'){ mode = 'local'; status('loc', 'Không có quyền lưu lên máy chủ – đang lưu trong trình duyệt; nhớ tải CSV khi xong'); } else { dirty = true; status('loc', 'Chưa lưu được lên máy chủ, sẽ thử lại'); setTimeout(flush, 4000 + Math.random()*2000); } }
+  writing = false; if(dirty && mode === 'server') setTimeout(flush, 300);
+}
+async function cap(name){ for(let i = 0; i < 50 && !window.claude; i++) await new Promise(r => setTimeout(r, 200)); try{ return window.claude ? await window.claude.use(name) : null; }catch(e){ return null; } }
+async function start(){
+  render(); status('loc', 'Lưu trong trình duyệt này'); $('code').focus();
+  downloads = await cap('downloads'); if(!downloads) $('dl').hidden = true;
+  user = await cap('user'); db = await cap('db');
+  try{ uid = user ? await user.id() : null; }catch(e){ uid = null; }
+  if(!db || !uid){ status('loc', 'Lưu trong trình duyệt này – nhớ tải CSV khi xong'); return; }
+  try{ canWrite = await user.can('data.write'); }catch(e){ canWrite = null; }
+  if(canWrite === false){ status('loc', 'Lưu trong trình duyệt này – nhớ tải CSV khi xong'); }
+  else {
+    mode = 'server';
+    const t = setTimeout(() => status('loc', 'Chưa kết nối được máy chủ – vẫn lưu trong trình duyệt'), 10000);
+    try{ const snap = await db.doc('cur/' + uid).get(); clearTimeout(t);
+      const b = snap.exists ? JSON.parse(JSON.stringify(snap.data())) : null; srvDoc = b && b.by_code ? b : {by_code:{}};
+      status('ok', 'Đã kết nối – kết quả sẽ lưu tự động');
+    }catch(e){ clearTimeout(t); status('loc', 'Chưa kết nối được máy chủ – vẫn lưu trong trình duyệt'); }
+  }
+  let owner = false; try{ owner = await user.isOwner(); }catch(e){}
+  if(owner) ownerPanel();
+}
+function ownerPanel(){
+  $('own').hidden = false;
+  const rows = $('ownrows'); let docs = [];
+  db.collection('cur').onSnapshot(s => { docs = s.docs; draw(); }, () => { rows.innerHTML = '<tr><td colspan="4">Không đọc được dữ liệu.</td></tr>'; });
+  function draw(){
+    rows.textContent = '';
+    if(!docs.length){ rows.innerHTML = '<tr><td colspan="4" class="small">Chưa có bản duyệt nào lưu trên máy chủ (người xem qua link công khai lưu trong trình duyệt của họ và gửi CSV).</td></tr>'; return; }
+    for(const d of docs){ const m = (d.data() || {}).by_code || {};
+      for(const [code, b] of Object.entries(m)){ const st = {code, items:b.items || {}}, tr = document.createElement('tr');
+        const c1 = document.createElement('td'); c1.textContent = code;
+        const c2 = document.createElement('td'); c2.className = 'n'; c2.textContent = `${Number(b.n_done)||0}/${N}`;
+        const c3 = document.createElement('td'); c3.className = 'n'; c3.textContent = b.updated ? new Date(b.updated).toLocaleString('vi-VN') : '';
+        const c4 = document.createElement('td'); const bt = document.createElement('button'); bt.textContent = downloads ? 'Tải CSV' : 'Sao chép CSV';
+        bt.onclick = () => downloads ? offer(st, $('outmsg')) : copy(st, $('outmsg')); c4.append(bt);
+        tr.append(c1, c2, c3, c4); rows.append(tr); } }
+  }
+}
+start();
+}
+</script>
+</body>
+</html>

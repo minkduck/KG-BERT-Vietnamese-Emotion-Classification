@@ -1,0 +1,8 @@
+﻿subset,n,exact agreement (%),accept/change agreement (%),both accept,both change,split
+All questions,39,71.8,76.9,8,22,9
+A. Emotion definitions,7,57.1,57.1,0,4,3
+B. Dataset labels,2,50.0,100.0,0,2,0
+C. Subsumptions,6,50.0,50.0,0,3,3
+D. Disjointness,5,100.0,100.0,3,2,0
+E. Appraisal concepts,18,77.8,83.3,5,10,3
+F. Binarisation rule,1,100.0,100.0,0,1,0

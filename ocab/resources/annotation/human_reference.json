@@ -1,0 +1,13 @@
+{
+ "annotators": [
+  "B",
+  "D"
+ ],
+ "gold_file": "vsmec_gold_appraisal_adjudicated.csv",
+ "source_file": "annotator_B.csv",
+ "n_items": 200,
+ "split": "test",
+ "note": "Human reference for the 200 UIT-VSMEC test items = labels of two independent annotators (B, D; web tool, blank sheets) adjudicated by an expert (E1, 08/12/2026): cells on which B and D agree are kept; the 503 disputed units (appraisal concept, valence, intensity) were decided by E1 blind to annotator identity, with 'Không rõ' allowed. Blank cells are read as 0.5 / ignored. vsmec_gold_appraisal_human.csv (= B) is kept for reference only. Annotator A is not used.",
+ "lib": "4.4.2",
+ "adjudicator": "E1"
+}

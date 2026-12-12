@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thẩm định TBox</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, careful, a coder's worksheet. IDEA: an annotation card on a desk, one comment at a time.
+   PICTURE: the comment itself, large, with its label chips under it. COLOUR: paper white, deep ink green, one marigold accent.
+   TYPE: Be Vietnam Pro throughout (Vietnamese diacritics). LAYOUT: one centred column; progress strip on top; tools below. */
+:root{color-scheme:light dark;--bg:light-dark(#fbfaf6,#101614);--card:light-dark(#ffffff,#18211e);--ink:light-dark(#11261f,#e8efe9);--mute:light-dark(#5d6b65,#9aaba3);--line:light-dark(#dfe3dc,#2b3833);--deep:light-dark(#0f4c3a,#7fd1b0);--on:light-dark(#0f4c3a,#2f8f6d);--onink:#fff;--acc:light-dark(#f2a900,#ffc53d);--unsure:light-dark(#fff1c7,#4a3d12);--warn:light-dark(#a3361b,#ff9b7d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);padding:8px 14px}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:10px max(4vw,14px)}
+.top .row{max-width:880px;margin:0 auto;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between}
+.top h1{font-size:17px;margin:0;font-weight:700}
+.prog{height:6px;background:var(--line);border-radius:99px;overflow:hidden;max-width:880px;margin:8px auto 0}
+.prog i{display:block;height:100%;width:0;background:var(--deep);transition:width .3s}
+.stat{font-size:14px;color:var(--mute);display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--mute);margin-right:5px}
+.dot.ok{background:#2f9e6a}.dot.busy{background:var(--acc)}.dot.loc{background:var(--warn)}
+</style>
+<header class="top">
+  <div class="row">
+    <h1>Thẩm định TBox của ontology cảm xúc VEO-A · <span id="ntot">0</span> mục</h1>
+    <div class="stat"><span id="done">0 xong</span><span><span class="dot" id="sdot"></span><span id="save">Đang kết nối…</span></span></div>
+  </div>
+  <div class="prog"><i id="bar"></i></div>
+</header>
+<style>
+main{max-width:880px;margin:0 auto;padding:18px max(4vw,14px) 60px}
+.intro{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:16px}
+.intro p{margin:6px 0}.intro label{font-weight:600}
+.intro input{width:7em;min-height:44px;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);font-size:16px;text-transform:uppercase}
+details.guide{margin-top:10px}details.guide summary{cursor:pointer;font-weight:600;min-height:32px}
+.gt{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}.gt td{border-top:1px solid var(--line);padding:6px 4px;vertical-align:top}.gt td:first-child{font-weight:600;white-space:nowrap;padding-right:10px}
+.small{font-size:13px;color:var(--mute)}
+</style>
+<main>
+<section class="intro" id="intro">
+  <p><label for="code">Mã chuyên gia</label> <input id="code" maxlength="8" placeholder="nhập mã" autocomplete="off"> <button id="startb">Bắt đầu / tiếp tục</button> <span class="small" id="codeinfo">Mỗi mã có bảng thẩm định riêng. Ví dụ N1, N2.</span></p>
+  <p>Mô hình phân loại cảm xúc bình luận tiếng Việt dùng một ontology, trong đó mỗi cảm xúc được <b>định nghĩa qua các khái niệm thẩm định</b> (appraisal), ví dụ: <i>Tức giận = cảm xúc tiêu cực VÀ (bị cản trở mục tiêu HOẶC thấy bất công, sai trái)</i>. Mô hình phải đưa ra dự đoán khớp với các định nghĩa này, nên định nghĩa sai sẽ kéo mô hình theo hướng sai. Xin anh/chị cho ý kiến về từng định nghĩa và quy tắc dưới đây.</p>
+  <ul class="small">
+    <li><b>Phần A</b> (quan trọng nhất): 7 định nghĩa cảm xúc. Nếu cần sửa, dùng bộ chọn để đề xuất định nghĩa mới; trang tính ngay định nghĩa mới đúng cho bao nhiêu bình luận huấn luyện.</li>
+    <li><b>Phần B</b>: nhãn "Khác" của bộ dữ liệu và ánh xạ nhãn. <b>Phần C, D</b>: quan hệ bao hàm và loại trừ giữa các khái niệm. <b>Phần E</b>: định nghĩa 9 khái niệm thẩm định và tương ứng với bộ dữ liệu tiếng Anh crowd-enVENT. <b>Phần F</b>: quy tắc đổi thang điểm.</li>
+    <li>Với mỗi câu hỏi chọn <b>Đồng ý</b>, <b>Cần sửa</b> (đúng hướng nhưng cần điều chỉnh), <b>Không đồng ý</b> hoặc <b>Không chắc</b>. Khi chọn Cần sửa hoặc Không đồng ý, xin ghi lý do hoặc đề xuất vào ô nhận xét.</li>
+  </ul>
+  <p class="small">Số liệu và ví dụ lấy từ 600 bình luận <b>huấn luyện</b> của UIT-VSMEC (không dùng tập kiểm tra). Nhãn cảm xúc là nhãn gốc của bộ dữ liệu; nhãn thẩm định của các ví dụ do mô hình ngôn ngữ lớn gán (chưa được người kiểm tra) nên chỉ để tham khảo. Hai chuyên gia làm độc lập, không trao đổi trong lúc làm. Công việc được lưu tự động trong trình duyệt; khi xong bấm "Tải file CSV" ở cuối trang và gửi cho người phụ trách.</p>
+  <details class="guide"><summary>Ký hiệu và định nghĩa 14 khái niệm</summary>
+    <p class="small">≡ "được định nghĩa là" · ⊓ "và" · ⊔ "hoặc" · ¬ "không" · ⊑ "kéo theo" (A ⊑ B: mọi trường hợp có A đều có B) · ⊥ "không thể cùng xảy ra". Neg / Pos: cảm xúc chung của người viết là tiêu cực / tích cực.</p>
+    <table class="gt" id="gt"></table>
+  </details>
+</section>
+<style>
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:clamp(16px,3vw,28px);box-shadow:0 1px 0 var(--line)}
+.meta{display:flex;justify-content:space-between;gap:8px;color:var(--mute);font-size:14px;flex-wrap:wrap}
+.badge{font-weight:600;color:var(--deep)}
+.text{font-size:clamp(20px,2.6vw,26px);line-height:1.45;margin:14px 0 18px;overflow-wrap:anywhere;font-weight:500}
+.grp{margin:16px 0 0}.grp h2{font-size:14px;margin:0 0 8px;color:var(--mute);font-weight:600}
+.chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:8px}
+.chip{display:flex;gap:10px;align-items:flex-start;text-align:left;padding:9px 12px;border-radius:12px;background:var(--bg);border:1px solid var(--line);min-height:52px}
+.chip .k{flex:none;font-size:12px;width:22px;height:22px;border-radius:6px;border:1px solid var(--line);display:grid;place-items:center;color:var(--mute);margin-top:2px}
+.chip b{display:block;font-weight:600;font-size:15px}.chip small{display:block;color:var(--mute);font-size:13px;line-height:1.35}
+.chip[data-v="1"]{background:var(--on);border-color:var(--on);color:var(--onink)}.chip[data-v="1"] small,.chip[data-v="1"] .k{color:#dff3ea;border-color:#ffffff55}
+.chip[data-v="?"]{background:var(--unsure);border-color:var(--acc)}
+.seg{display:flex;flex-wrap:wrap;gap:8px}.seg button{flex:1 1 120px}
+.seg button[aria-pressed=true]{background:var(--on);border-color:var(--on);color:var(--onink);font-weight:600}
+.seg button.u[aria-pressed=true]{background:var(--unsure);color:var(--ink);border-color:var(--acc)}
+.note{width:100%;min-height:44px;margin-top:14px;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);font-size:16px;resize:vertical}
+.nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px;align-items:center}
+.nav .go{background:var(--deep);color:var(--onink);border-color:var(--deep);font-weight:700;flex:1 1 220px}
+.msg{color:var(--warn);font-size:14px;min-height:22px;margin-top:6px}
+.card{position:relative}
+.card.locked > :not(.lockmsg),.map.locked{opacity:.35;pointer-events:none;filter:grayscale(.6)}
+.lockmsg{display:none}
+.card.locked .lockmsg{display:flex;position:absolute;inset:0;z-index:5;align-items:flex-start;justify-content:center;padding:56px 16px}
+.lockbox{background:var(--card);border:2px solid var(--deep);border-radius:14px;padding:18px 22px;max-width:460px;text-align:center;box-shadow:0 8px 28px rgba(0,0,0,.12)}
+.lockbox p{margin:0 0 12px}
+#startb,#lockb{background:var(--deep);color:var(--onink);border-color:var(--deep);font-weight:600}
+</style>
+<style>
+.sec{font-size:13px;font-weight:600;color:var(--deep);text-transform:uppercase;letter-spacing:.04em}
+.ax{font-size:clamp(20px,2.6vw,26px);font-weight:700;margin:10px 0 2px;line-height:1.35}
+.rd{color:var(--mute);font-size:15px;margin-bottom:8px}
+.evi{border:1px solid var(--line);border-radius:12px;background:var(--bg);padding:10px 12px;margin-top:10px;font-size:14px}
+.evi table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}.evi th,.evi td{padding:4px 6px;border-top:1px solid var(--line);text-align:right}.evi th:first-child,.evi td:first-child{text-align:left}
+.evi .big{font-size:18px;font-weight:700}
+.q{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-top:12px}
+.q.ok{border-color:var(--on)}
+.q .ql{font-weight:600;margin-bottom:6px}
+.ed{border:2px dashed var(--line);border-radius:12px;padding:10px 12px;margin-top:10px}
+.ed h3{margin:0 0 6px;font-size:15px}
+.ed .row2{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 10px}
+.ed label.ck{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:99px;padding:4px 10px;background:var(--card);cursor:pointer;font-size:14px}
+.ed label.ck input{width:16px;height:16px}
+.prop{font-weight:700;font-size:16px;margin:6px 0}
+.ex{list-style:none;padding:0;margin:4px 0 0}.ex li{padding:6px 9px;border:1px solid var(--line);border-radius:9px;margin-top:5px;background:var(--card);font-size:14px;overflow-wrap:anywhere}
+.ex .tg{display:inline-block;font-size:11.5px;border:1px solid var(--line);border-radius:99px;padding:0 7px;margin:2px 3px 0 0;color:var(--mute)}
+.ex .lb{float:right;margin-left:8px;font-size:12px;border:1px solid var(--line);border-radius:99px;padding:0 8px;color:var(--mute)}
+details.exd{margin-top:8px}details.exd summary{cursor:pointer;font-weight:600;font-size:14px}
+</style>
+<section class="card locked" id="card" aria-live="polite">
+  <div class="lockmsg"><div class="lockbox"><p id="lockt"><b>Bước 1:</b> nhập mã chuyên gia của bạn vào ô ở phía trên (ví dụ N1).<br><b>Bước 2:</b> bấm nút dưới đây để mở bảng thẩm định.</p><button id="lockb">Bắt đầu / tiếp tục</button></div></div>
+  <div class="meta"><span><span class="badge" id="pos">Mục 1</span> · <span class="sec" id="sec"></span></span><span id="st"></span></div>
+  <div class="ax" id="ax"></div>
+  <div class="rd" id="rd"></div>
+  <div id="evi"></div>
+  <div id="qs"></div>
+  <div id="edw"></div>
+  <div class="msg" id="msg"></div>
+  <div class="nav"><button id="prev">← Mục trước</button><button class="go" id="next">Lưu và sang mục tiếp</button><button id="skip">Mục sau →</button></div>
+</section>
+<style>
+.map{margin-top:18px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.map h2,.out h2{font-size:15px;margin:0 0 10px}
+.cells{display:grid;grid-template-columns:repeat(auto-fill,minmax(34px,1fr));gap:4px}
+.cells button{min-height:34px;padding:0;font-size:12px;border-radius:6px;background:var(--bg)}
+.cells button.d{background:var(--deep);color:var(--onink);border-color:var(--deep)}
+.cells button.p{border-color:var(--acc);border-width:2px}
+.cells button.cur{outline:3px solid var(--acc)}
+.out{margin-top:18px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.out .seg button{flex:0 1 auto}
+.own table{width:100%;border-collapse:collapse;font-size:14px}.own td,.own th{text-align:left;padding:6px 4px;border-top:1px solid var(--line)}.own td.n{text-align:right;white-space:nowrap}
+</style>
+<section class="map locked" id="mapsec"><h2>Tất cả các mục <span class="small">(xanh đậm: đã lưu · viền vàng: đã chọn nhưng chưa lưu)</span></h2><div class="cells" id="cells"></div></section>
+<section class="out" id="out">
+  <h2>Kết quả</h2>
+  <p class="small">File CSV <code>tbox_review_&lt;mã&gt;.csv</code> gồm mọi câu hỏi với ý kiến, định nghĩa đề xuất (nếu có), số liệu huấn luyện của định nghĩa hiện tại và đề xuất, và nhận xét. Có thể tải khi chưa xong để gửi một phần.</p>
+  <div class="seg"><button id="dl">Tải file CSV</button><button id="cp">Sao chép CSV</button></div>
+  <p class="small" id="outmsg"></p>
+  <div class="own" id="own" hidden><h2>Người phụ trách: các bản thẩm định đã lưu</h2><table><thead><tr><th>Mã</th><th>Đã xong</th><th>Cập nhật</th><th></th></tr></thead><tbody id="ownrows"></tbody></table></div>
+</section>
+</main>
+
+<script id="train" type="application/json">__TRAIN__</script>
+<script>
+{
+const TRAIN = JSON.parse(document.getElementById('train').textContent);   // [id, text, gold label, 14-char concept string]
+const APP = [
+ ['Pleasantness','Dễ chịu','Sự việc dễ chịu, đáng mừng đối với người viết','khen ngợi, vui vì được tặng quà'],
+ ['Unpleasantness','Ghê, tởm, khinh','Bản thân sự vật, người hay hành vi gây cảm giác ghê, tởm, bẩn, chán ghét, khinh bỉ, "ngứa mắt". Không gán chỉ vì sự việc tiêu cực: nếu khó chịu do cản trở, bất công, nguy hiểm hay mất mát thì dùng các khái niệm đó','"nhìn mà ngứa mắt", "bẩn vãi", "tởm"; nhưng "trượt rồi :(" hay "bất công" thì không'],
+ ['GoalObstruction','Cản trở mục tiêu','Sự việc cản trở mục tiêu, kế hoạch của người viết','trượt kỳ thi, bị huỷ chuyến đi'],
+ ['Unfairness','Bất công, sai trái','Có người khác gây ra điều sai trái, bất công, vi phạm chuẩn mực','"đánh người như thế là quá đáng"'],
+ ['Dangerousness','Nguy hiểm','Sự việc đe doạ an toàn, sức khoẻ của người viết hoặc người thân','tai nạn, dịch bệnh, bị doạ'],
+ ['LowPredictability','Lo về điều sắp tới','Không biết hậu quả sẽ ra sao, lo lắng về điều sắp xảy ra','"không biết mai có được nhận không"'],
+ ['Suddenness','Đột ngột','Sự việc xảy ra đột ngột','"tự nhiên bị cắt điện"'],
+ ['Unpredictability','Ngoài dự đoán','Sự việc không thể lường trước, ngoài dự đoán','"không ngờ anh ấy lại làm vậy"'],
+ ['Loss','Mất mát','Mất đi điều quý giá, không lấy lại được','người thân qua đời, chia tay, mất việc']];
+const CON = ['Pleasantness','Unpleasantness','GoalObstruction','Unfairness','Dangerousness','LowPredictability','Suddenness','Unpredictability','Loss','Pos','Neg','LowIntensity','MediumIntensity','HighIntensity'];
+const CI = Object.fromEntries(CON.map((c,i) => [c,i]));
+const VN = Object.fromEntries(APP.map(a => [a[0], a[1]])); VN.Pos = 'Tích cực'; VN.Neg = 'Tiêu cực'; VN.LowIntensity = 'Cường độ yếu'; VN.MediumIntensity = 'Cường độ trung bình'; VN.HighIntensity = 'Cường độ mạnh';
+const EVN = {Anger:'Tức giận', Disgust:'Ghê tởm', Fear:'Sợ hãi', Happiness:'Vui thích', Sadness:'Buồn', Surprise:'Ngạc nhiên', Neutral:'Trung tính', Other:'Khác'};
+const LAB = {Anger:'Anger', Disgust:'Disgust', Fear:'Fear', Happiness:'Enjoyment', Sadness:'Sadness', Surprise:'Surprise'};   // emotion -> UIT-VSMEC label
+const LABVN = {Anger:'Tức giận', Disgust:'Ghê tởm', Fear:'Sợ hãi', Enjoyment:'Vui thích', Sadness:'Buồn', Surprise:'Ngạc nhiên', Other:'Khác'};
+const LABS = ['Enjoyment','Sadness','Anger','Fear','Disgust','Surprise','Other'];
+const VAL = TRAIN.map(r => Array.from(r[3]).map(ch => ch === '?' ? 0.5 : +ch));
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const pct = x => (100*x).toFixed(0) + '%';
+
+// ---- definitions: valence ⊓ (⊔ any) ⊓ (⊓ all), product t-norm, probabilistic sum, holds when ≥ 0.5 (as in the model)
+const DEF0 = {
+  Anger:{v:'Neg', any:['GoalObstruction','Unfairness'], all:[]},
+  Disgust:{v:'Neg', any:['Unpleasantness'], all:[]},
+  Fear:{v:'Neg', any:['Dangerousness','LowPredictability'], all:[]},
+  Happiness:{v:'Pos', any:['Pleasantness'], all:[]},
+  Sadness:{v:'Neg', any:['Loss'], all:[]},
+  Surprise:{v:'', any:['Suddenness','Unpredictability'], all:[]}};
+function score(d, x){
+  let s = d.v ? x[CI[d.v]] : 1;
+  if(d.any.length){ let o = 0; for(const c of d.any){ const y = x[CI[c]]; o = o + y - o*y; } s *= o; }
+  for(const c of d.all) s *= x[CI[c]];
+  return s;
+}
+function formula(e, d){
+  const parts = [];
+  if(d.v) parts.push(d.v);
+  if(d.any.length) parts.push(d.any.length > 1 ? '(' + d.any.join(' ⊔ ') + ')' : d.any[0]);
+  for(const c of d.all) parts.push(c);
+  return `${e} ≡ ` + (parts.length ? parts.join(' ⊓ ') : '⊤ (luôn đúng)');
+}
+function reading(e, d){
+  const parts = [];
+  if(d.v) parts.push('cảm xúc ' + (d.v === 'Neg' ? 'tiêu cực' : 'tích cực'));
+  if(d.any.length) parts.push(d.any.length > 1 ? '(' + d.any.map(c => VN[c].toLowerCase()).join(' HOẶC ') + ')' : VN[d.any[0]].toLowerCase());
+  for(const c of d.all) parts.push(VN[c].toLowerCase());
+  return `${EVN[e]} = ` + (parts.length ? parts.join(' VÀ ') : '(không điều kiện)');
+}
+function stats(e, d){
+  const lab = LAB[e]; const by = {}; let pos = 0, npos = 0, neg = 0, nneg = 0;
+  TRAIN.forEach((r,i) => { const h = score(d, VAL[i]) >= 0.5; by[r[2]] = by[r[2]] || [0,0]; by[r[2]][1]++; if(h) by[r[2]][0]++;
+    if(r[2] === lab){ npos++; if(h) pos++; } else { nneg++; if(h) neg++; } });
+  return {sup: pos/npos, n: npos, ovl: neg/nneg, by};
+}
+const evalCount = (pred) => { let n = 0, k = 0; VAL.forEach((x,i) => { const r = pred(x, TRAIN[i]); if(r === null) return; n++; if(r) k++; }); return [k, n]; };
+
+// ---- items
+const ITEMS = [];
+const Q1 = [{id:'q', l:'Ý kiến của anh/chị về định nghĩa này'}];
+for(const e of ['Anger','Disgust','Fear','Happiness','Sadness','Surprise'])
+  ITEMS.push({id:'A_' + e, sec:'A. Định nghĩa cảm xúc', kind:'def', e, qs:Q1});
+ITEMS.push({id:'A_Neutral', sec:'A. Định nghĩa cảm xúc', kind:'neutral', ax:'Neutral ≡ ¬Pos ⊓ ¬Neg', rd:'Trung tính = KHÔNG tích cực VÀ KHÔNG tiêu cực', qs:Q1});
+ITEMS.push({id:'B_Other', sec:'B. Nhãn của bộ dữ liệu', kind:'other', ax:'Khác (Other) ≡ ¬Anger ⊓ ¬Disgust ⊓ ¬Fear ⊓ ¬Happiness ⊓ ¬Sadness ⊓ ¬Surprise', rd:'Nhãn "Khác" của UIT-VSMEC đúng khi KHÔNG định nghĩa cảm xúc nào ở phần A đúng (Khác được hiểu là "không có cảm xúc nào trong sáu cảm xúc")',
+  qs:[{id:'q', l:'Hiểu nhãn "Khác" là "không có cảm xúc nào trong sáu cảm xúc" có hợp lý không? (nếu không, xin ghi cách hiểu đúng, ví dụ "cảm xúc khác hoặc trung tính")'}]});
+ITEMS.push({id:'B_Enjoyment', sec:'B. Nhãn của bộ dữ liệu', kind:'plain', ax:'Enjoyment (UIT-VSMEC) skos:exactMatch Happiness', rd:'Nhãn "Enjoyment" (Vui thích) của UIT-VSMEC được coi là đúng khái niệm Happiness của ontology; các nhãn còn lại trùng tên', qs:Q1});
+const SUB = [['Pleasantness','Pos'],['Unpleasantness','Neg'],['GoalObstruction','Neg'],['Unfairness','Neg'],['Dangerousness','Neg'],['Loss','Neg']];
+for(const [a,b] of SUB) ITEMS.push({id:`C_${a}_${b}`, sec:'C. Quan hệ bao hàm', kind:'sub', a, b, ax:`${a} ⊑ ${b}`, rd:`Bình luận có "${VN[a]}" thì cảm xúc chung luôn ${b === 'Neg' ? 'tiêu cực' : 'tích cực'}`, qs:Q1});
+const DIS = [['Pos','Neg'],['Pleasantness','Unpleasantness'],['LowIntensity','MediumIntensity'],['LowIntensity','HighIntensity'],['MediumIntensity','HighIntensity']];
+for(const [a,b] of DIS) ITEMS.push({id:`D_${a}_${b}`, sec:'D. Quan hệ loại trừ', kind:'dis', a, b, ax:`${a} ⊓ ${b} ⊑ ⊥`, rd:`Một bình luận không thể vừa "${VN[a]}" vừa "${VN[b]}"`, qs:Q1});
+const CRW = {Pleasantness:'pleasantness', Unpleasantness:'unpleasantness', GoalObstruction:'goal_support (đảo ngược)', Unfairness:'trung bình của other_responsblt và social_norms', Dangerousness:'trung bình của urgency và self_control (đảo ngược)', LowPredictability:'predict_conseq (đảo ngược)', Suddenness:'suddenness', Unpredictability:'predict_event (đảo ngược)', Loss:'trung bình của goal_support (đảo ngược) và accept_conseq (đảo ngược)'};
+for(const [c,vi,def,ex] of APP) ITEMS.push({id:'E_' + c, sec:'E. Khái niệm thẩm định', kind:'concept', c, ax:`${c} · ${vi}`, rd:`${def}. Ví dụ: ${ex}`,
+  qs:[{id:'gloss', l:'Định nghĩa khái niệm (dòng trên) có rõ và đúng không?'}, {id:'map', l:`Tương ứng với crowd-enVENT (tiếng Anh): ${CRW[c]}. Có hợp lý không?`}]});
+ITEMS.push({id:'F_binarise', sec:'F. Quy tắc đổi thang', kind:'plain', ax:'Thang 1–5 của crowd-enVENT → 0 / 1', rd:'Điểm r ≥ 4 → có (1); r ≤ 2 → không (0); r = 3 → bỏ qua. Chiều "đảo ngược" dùng 6 − r. Khi một khái niệm ứng với hai chiều thì lấy trung bình hai chiều trước khi đổi.', qs:Q1});
+const N = ITEMS.length;
+$('ntot').textContent = N;
+$('gt').innerHTML = APP.map(([c,vi,def,ex]) => `<tr><td>${vi}<br><span class="small">${c}</span></td><td>${def}. <span class="small">Ví dụ: ${ex}</span></td></tr>`).join('')
+  + '<tr><td>Tích cực / Tiêu cực<br><span class="small">Pos / Neg</span></td><td>Cảm xúc chung của người viết là tích cực / tiêu cực</td></tr>'
+  + '<tr><td>Cường độ<br><span class="small">Low / Medium / High</span></td><td>Yếu / trung bình / mạnh</td></tr>';
+$('cells').innerHTML = ITEMS.map((x,i) => `<button data-i="${i}" aria-label="Mục ${i+1}">${i+1}</button>`).join('');
+
+// ---- state
+const LKEY = c => 'ocab-tbox-v1:' + c;
+let S = {code:'', cur:0, items:{}, updated:0};
+let db = null, uid = null, user = null, downloads = null, mode = 'local', canWrite = false, srvDoc = null;
+function loadCode(c){ let o = null; try{ const t = localStorage.getItem(LKEY(c)); if(t) o = JSON.parse(t); }catch(e){}
+  return {code:c, cur:(o && o.cur) || 0, items:(o && o.items) || {}, updated:(o && o.updated) || 0}; }
+function saveLocal(){ if(!S.code) return; try{ localStorage.setItem(LKEY(S.code), JSON.stringify(S)); }catch(e){} }
+const it = k => S.items[k] || (S.items[k] = {v:{}, c:{}, d:0, prop:null});
+const nDone = () => ITEMS.filter(x => S.items[x.id] && S.items[x.id].d).length;
+const VERD = [['agree','Đồng ý'],['revise','Cần sửa'],['disagree','Không đồng ý'],['unsure','Không chắc']];
+
+function exList(arr){ return arr.length ? '<ul class="ex">' + arr.map(i => { const r = TRAIN[i]; const on = CON.filter((c,k) => r[3][k] === '1' && k < 11).map(c => `<span class="tg">${esc(VN[c])}</span>`).join('');
+  return `<li><span class="lb">${LABVN[r[2]]}</span>${esc(r[1])}<br>${on || '<span class="tg">(không khái niệm nào)</span>'}</li>`; }).join('') + '</ul>' : '<p class="small">(không có)</p>'; }
+function pick(pred, k){ const idx = []; TRAIN.forEach((r,i) => { if(pred(r,i)) idx.push(i); }); idx.sort((a,b) => TRAIN[a][1].length - TRAIN[b][1].length); return idx.slice(0,k); }
+function defEvidence(e, d, title){
+  const st = stats(e, d), lab = LAB[e];
+  const others = LABS.filter(l => l !== lab).map(l => [l, st.by[l] ? st.by[l][0]/st.by[l][1] : 0]).sort((a,b) => b[1]-a[1]);
+  return `<div class="evi"><b>${title}</b><br><span class="big">${pct(st.sup)}</span> bình luận ${LABVN[lab]} (n = ${st.n}) thoả định nghĩa · đồng thời thoả cho <b>${pct(st.ovl)}</b> bình luận nhãn khác`
+    + `<table><tr><th>Nhãn gốc</th>${LABS.map(l => `<th>${LABVN[l]}</th>`).join('')}</tr><tr><td>Thoả định nghĩa</td>${LABS.map(l => `<td>${st.by[l] ? pct(st.by[l][0]/st.by[l][1]) : '–'}</td>`).join('')}</tr></table>`
+    + `<details class="exd"><summary>Ví dụ: bình luận ${LABVN[lab]} KHÔNG thoả định nghĩa</summary>${exList(pick((r,i) => r[2] === lab && score(d, VAL[i]) < 0.5, 5))}</details>`
+    + `<details class="exd"><summary>Ví dụ: bình luận nhãn khác VẪN thoả định nghĩa</summary>${exList(pick((r,i) => r[2] !== lab && score(d, VAL[i]) >= 0.5, 4))}</details></div>`;
+}
+function evidence(x){
+  if(x.kind === 'def') return defEvidence(x.e, DEF0[x.e], 'Định nghĩa hiện tại trên 600 bình luận huấn luyện');
+  if(x.kind === 'neutral'){ const [k,n] = evalCount((v,r) => r[2] === 'Other' ? (v[CI.Pos] < 0.5 && v[CI.Neg] < 0.5) : null);
+    const [k2,n2] = evalCount((v,r) => r[2] !== 'Other' ? (v[CI.Pos] < 0.5 && v[CI.Neg] < 0.5) : null);
+    return `<div class="evi">Trên dữ liệu huấn luyện: ${k}/${n} bình luận nhãn "Khác" không mang valence (thoả Trung tính); ${k2}/${n2} bình luận có nhãn cảm xúc cũng không mang valence.</div>`; }
+  if(x.kind === 'other'){ const none = (v) => ['Anger','Disgust','Fear','Happiness','Sadness','Surprise'].every(e => score(DEF0[e], v) < 0.5);
+    const [k,n] = evalCount((v,r) => r[2] === 'Other' ? none(v) : null); const [k2,n2] = evalCount((v,r) => r[2] === 'Other' ? (v[CI.Pos] >= 0.5 || v[CI.Neg] >= 0.5) : null);
+    return `<div class="evi">Trên dữ liệu huấn luyện: quy tắc đúng cho <span class="big">${pct(k/n)}</span> bình luận nhãn "Khác" (${k}/${n}); ${k2}/${n2} bình luận "Khác" vẫn được gán valence tích cực hoặc tiêu cực.`
+      + `<details class="exd"><summary>Ví dụ: bình luận "Khác" mà một định nghĩa cảm xúc vẫn đúng</summary>${exList(pick((r,i) => r[2] === 'Other' && !none(VAL[i]), 6))}</details></div>`; }
+  if(x.kind === 'sub'){ const [k,n] = evalCount((v) => v[CI[x.a]] === 1 ? v[CI[x.b]] === 1 : null);
+    return `<div class="evi">Trên dữ liệu huấn luyện (nhãn LLM): trong ${n} bình luận có "${VN[x.a]}", ${k} bình luận có cảm xúc chung ${x.b === 'Neg' ? 'tiêu cực' : 'tích cực'} (${n ? pct(k/n) : '–'}).`
+      + `<details class="exd"><summary>Ví dụ ngoại lệ</summary>${exList(pick((r,i) => VAL[i][CI[x.a]] === 1 && VAL[i][CI[x.b]] !== 1, 4))}</details></div>`; }
+  if(x.kind === 'dis'){ const [k] = evalCount((v) => v[CI[x.a]] === 1 && v[CI[x.b]] === 1);
+    return `<div class="evi">Trên dữ liệu huấn luyện (nhãn LLM): ${k}/600 bình luận được gán cả hai.</div>`; }
+  if(x.kind === 'concept'){ const by = {}; TRAIN.forEach((r,i) => { by[r[2]] = by[r[2]] || [0,0]; by[r[2]][1]++; if(VAL[i][CI[x.c]] === 1) by[r[2]][0]++; });
+    const tot = LABS.reduce((s,l) => s + (by[l] ? by[l][0] : 0), 0);
+    return `<div class="evi">Trên dữ liệu huấn luyện (nhãn LLM): ${tot}/600 bình luận có khái niệm này. Tỉ lệ theo nhãn cảm xúc gốc:`
+      + `<table><tr><th></th>${LABS.map(l => `<th>${LABVN[l]}</th>`).join('')}</tr><tr><td>Có "${esc(VN[x.c])}"</td>${LABS.map(l => `<td>${by[l] ? pct(by[l][0]/by[l][1]) : '–'}</td>`).join('')}</tr></table>`
+      + `<p class="small">Tên chiều crowd-enVENT theo Troiano và cs. (2023), <a href="https://doi.org/10.1162/coli_a_00461" target="_blank" rel="noopener">doi.org/10.1162/coli_a_00461</a>; "đảo ngược" nghĩa là điểm cao của chiều đó ứng với "không có" khái niệm.</p></div>`; }
+  return '';
+}
+function editor(x, r){
+  const d = r.prop || JSON.parse(JSON.stringify(DEF0[x.e]));
+  const vb = [['Neg','Tiêu cực'],['Pos','Tích cực'],['','Không ràng buộc valence']].map(([v,l]) => `<button data-ev="${v}" aria-pressed="${d.v === v}">${l}</button>`).join('');
+  const ck = (key) => APP.map(([c,vi]) => `<label class="ck"><input type="checkbox" data-ek="${key}" value="${c}" ${d[key].includes(c) ? 'checked' : ''}>${vi}</label>`).join('');
+  return `<div class="ed"><h3>Đề xuất định nghĩa mới (khi chọn Cần sửa hoặc Không đồng ý)</h3>
+    <div class="small">Valence bắt buộc</div><div class="seg row2">${vb}</div>
+    <div class="small">Có <b>ít nhất một</b> trong các khái niệm (HOẶC)</div><div class="row2">${ck('any')}</div>
+    <div class="small">Và <b>bắt buộc có thêm</b> (VÀ) – thường để trống</div><div class="row2">${ck('all')}</div>
+    <div class="prop">${esc(formula(x.e, d))}</div><div class="rd">${esc(reading(x.e, d))}</div>
+    ${defEvidence(x.e, d, 'Định nghĩa đề xuất trên 600 bình luận huấn luyện')}
+    <div class="seg row2"><button id="reset">Đặt lại theo định nghĩa hiện tại</button></div></div>`;
+}
+function render(){
+  const x = ITEMS[S.cur], r = it(x.id);
+  $('pos').textContent = `Mục ${S.cur+1}/${N}`; $('sec').textContent = x.sec; $('st').textContent = r.d ? '✓ đã lưu' : 'chưa lưu';
+  if(x.kind === 'def'){ $('ax').textContent = formula(x.e, DEF0[x.e]); $('rd').textContent = reading(x.e, DEF0[x.e]); }
+  else { $('ax').textContent = x.ax; $('rd').textContent = x.rd; }
+  $('evi').innerHTML = evidence(x);
+  $('qs').innerHTML = x.qs.map(q => `<div class="q ${r.v[q.id] ? 'ok' : ''}"><div class="ql">${esc(q.l)}</div><div class="seg">${VERD.map(([v,l]) => `<button data-q="${q.id}" data-v="${v}" class="${v==='unsure'?'u':''}" aria-pressed="${r.v[q.id] === v}">${l}</button>`).join('')}</div>
+    <textarea class="note" data-c="${q.id}" placeholder="Nhận xét / đề xuất (bắt buộc khi chọn Cần sửa hoặc Không đồng ý)">${esc(r.c[q.id] || '')}</textarea></div>`).join('');
+  const needEd = x.kind === 'def' && ['revise','disagree'].includes(r.v.q);
+  $('edw').innerHTML = needEd ? editor(x, r) : '';
+  $('msg').textContent = '';
+  $('prev').disabled = S.cur === 0; $('skip').disabled = S.cur === N-1;
+  progress();
+}
+function progress(){
+  const d = nDone(); $('done').textContent = `${d}/${N} xong`; $('bar').style.width = (100*d/N)+'%';
+  document.querySelectorAll('#cells button').forEach(b => { const r = S.items[ITEMS[+b.dataset.i].id];
+    b.className = (r && r.d ? 'd' : (r && !r.d && Object.keys(r.v).length ? 'p' : '')) + (+b.dataset.i === S.cur ? ' cur' : ''); });
+}
+function touch(rerender){ if(!S.code) return; const r = it(ITEMS[S.cur].id); r.d = 0; S.updated = Date.now(); saveLocal(); schedule(); if(rerender) render(); else progress(); }
+$('qs').addEventListener('click', e => { const b = e.target.closest('button[data-q]'); if(!b || !S.code) return; const r = it(ITEMS[S.cur].id); r.v[b.dataset.q] = b.dataset.v;
+  const x = ITEMS[S.cur]; if(x.kind === 'def' && ['revise','disagree'].includes(b.dataset.v) && !r.prop) r.prop = JSON.parse(JSON.stringify(DEF0[x.e])); touch(true); });
+$('qs').addEventListener('input', e => { const t = e.target.closest('textarea[data-c]'); if(!t || !S.code) return; it(ITEMS[S.cur].id).c[t.dataset.c] = t.value; touch(false); });
+$('edw').addEventListener('click', e => { if(!S.code) return; const x = ITEMS[S.cur], r = it(x.id);
+  const b = e.target.closest('button[data-ev]'); if(b){ r.prop.v = b.dataset.ev; touch(true); return; }
+  if(e.target.id === 'reset'){ r.prop = JSON.parse(JSON.stringify(DEF0[x.e])); touch(true); } });
+$('edw').addEventListener('change', e => { const t = e.target.closest('input[data-ek]'); if(!t || !S.code) return; const r = it(ITEMS[S.cur].id), key = t.dataset.ek, other = key === 'any' ? 'all' : 'any';
+  const set = new Set(r.prop[key]); if(t.checked){ set.add(t.value); r.prop[other] = r.prop[other].filter(c => c !== t.value); } else set.delete(t.value);
+  r.prop[key] = APP.map(a => a[0]).filter(c => set.has(c)); touch(true); });
+function go(i){ S.cur = Math.max(0, Math.min(N-1, i)); saveLocal(); render(); window.scrollTo({top:0}); }
+function commit(){
+  if(!S.code){ $('msg').textContent = 'Nhập mã chuyên gia ở đầu trang trước.'; $('code').focus(); return; }
+  const x = ITEMS[S.cur], r = it(x.id);
+  const miss = x.qs.filter(q => !r.v[q.id]); if(miss.length){ $('msg').textContent = 'Chọn ý kiến cho ' + (x.qs.length > 1 ? 'cả hai câu hỏi.' : 'câu hỏi này.'); return; }
+  const noC = x.qs.filter(q => ['revise','disagree'].includes(r.v[q.id]) && !(r.c[q.id] || '').trim()); if(noC.length){ $('msg').textContent = 'Xin ghi lý do hoặc đề xuất vào ô nhận xét khi chọn Cần sửa hoặc Không đồng ý.'; return; }
+  r.d = 1; S.updated = Date.now(); saveLocal(); schedule();
+  const nxt = ITEMS.findIndex((y,i) => i > S.cur && !(S.items[y.id] && S.items[y.id].d));
+  go(nxt >= 0 ? nxt : Math.min(N-1, S.cur+1));
+}
+$('cells').addEventListener('click', e => { const b = e.target.closest('button'); if(b) go(+b.dataset.i); });
+$('prev').onclick = () => go(S.cur-1); $('skip').onclick = () => go(S.cur+1); $('next').onclick = commit;
+function setCode(){
+  const c = $('code').value.trim().toUpperCase().replace(/[^A-Z0-9_-]/g,'');
+  if(!c){ $('codeinfo').textContent = 'Nhập mã của bạn (ví dụ N1) rồi bấm Bắt đầu.'; return; }
+  if(c === S.code) return;
+  saveLocal(); S = loadCode(c);
+  const sv = srvDoc && srvDoc.by_code && srvDoc.by_code[c];
+  if(sv && (sv.updated||0) > (S.updated||0)){ S.items = JSON.parse(JSON.stringify(sv.items || {})); S.updated = sv.updated; }
+  $('code').value = c; $('card').classList.remove('locked'); $('mapsec').classList.remove('locked');
+  const d = nDone();
+  $('codeinfo').textContent = d ? `Tiếp tục bảng thẩm định của mã ${c}: đã xong ${d}/${N} mục.` : `Bảng thẩm định mới của mã ${c}.`;
+  if(!d) S.cur = 0;
+  saveLocal(); render();
+}
+$('startb').onclick = setCode;
+$('lockb').onclick = () => { if(!$('code').value.trim()){ $('code').focus(); $('lockt').innerHTML = '<b>Chưa có mã.</b> Hãy nhập mã chuyên gia của bạn vào ô ở phía trên (ví dụ N1), rồi bấm lại nút này.'; return; } setCode(); };
+$('code').addEventListener('change', setCode);
+$('code').addEventListener('input', () => { const c = $('code').value.trim().toUpperCase(); if(c && !S.code) $('lockb').textContent = 'Bắt đầu với mã ' + c; });
+$('code').addEventListener('keydown', e => { if(e.key === 'Enter'){ e.preventDefault(); setCode(); } });
+
+// ---- CSV
+const q = s => '"' + String(s).replace(/"/g,'""') + '"';
+function toCSV(st){
+  const head = ['item_id','section','question','axiom_current','verdict','axiom_proposed','train_support_current','train_support_proposed','train_overlap_current','train_overlap_proposed','comment','expert','saved'].join(',');
+  const rows = [];
+  for(const x of ITEMS){ const r = st.items[x.id] || {v:{}, c:{}}; const cur = x.kind === 'def' ? formula(x.e, DEF0[x.e]) : x.ax;
+    for(const qq of x.qs){
+      let prop = '', s0 = '', s1 = '', o0 = '', o1 = '';
+      if(x.kind === 'def'){ const a = stats(x.e, DEF0[x.e]); s0 = a.sup.toFixed(3); o0 = a.ovl.toFixed(3);
+        if(r.prop && ['revise','disagree'].includes(r.v[qq.id])){ prop = formula(x.e, r.prop); const b = stats(x.e, r.prop); s1 = b.sup.toFixed(3); o1 = b.ovl.toFixed(3); } }
+      rows.push([x.id, q(x.sec), q(qq.l), q(cur), r.v[qq.id] || '', q(prop), s0, s1, o0, o1, q((r.c && r.c[qq.id]) || ''), st.code || '', r.d ? 1 : 0].join(','));
+    } }
+  return '\ufeff' + head + '\n' + rows.join('\n') + '\n';
+}
+async function offer(st, msgEl){
+  const name = `tbox_review_${st.code || 'X'}.csv`, csv = toCSV(st);
+  if(downloads){ try{ await downloads.save({filename:name, data:csv}); msgEl.textContent = `Đã tạo ${name}.`; return; }catch(e){ msgEl.textContent = 'Trình duyệt không tải được – dùng nút Sao chép CSV.'; return; } }
+  msgEl.textContent = 'Trang này không tải file được – dùng nút Sao chép CSV rồi dán vào một file .csv.';
+}
+async function copy(st, msgEl){ try{ await navigator.clipboard.writeText(toCSV(st)); msgEl.textContent = `Đã sao chép. Dán vào Notepad và lưu thành tbox_review_${st.code || 'X'}.csv (UTF-8).`; }catch(e){ msgEl.textContent = 'Không sao chép được trong trình duyệt này.'; } }
+$('dl').onclick = () => offer(S, $('outmsg')); $('cp').onclick = () => copy(S, $('outmsg'));
+
+// ---- server save (only for viewers who may write; public viewers keep the copy in their browser)
+function status(cls, t){ $('sdot').className = 'dot ' + cls; $('save').textContent = t; }
+let timer = null, writing = false, dirty = false;
+function schedule(){ if(!S.code) return; if(mode !== 'server'){ status('loc', 'Lưu trong trình duyệt này – nhớ tải CSV khi xong'); return; } dirty = true; status('busy', 'Đang lưu…'); clearTimeout(timer); timer = setTimeout(flush, 1200); }
+function body(){ return {code:S.code, updated:S.updated || Date.now(), n_done:nDone(), items:JSON.parse(JSON.stringify(S.items))}; }
+async function flush(){
+  if(writing || !dirty) return; writing = true; dirty = false;
+  try{ srvDoc = srvDoc || {by_code:{}}; srvDoc.by_code = Object.assign({}, srvDoc.by_code, {[S.code]: body()}); srvDoc.updated = Date.now();
+       await db.doc('tbx/' + uid).set(srvDoc); status('ok', 'Đã lưu lên máy chủ ' + new Date().toLocaleTimeString('vi-VN',{hour:'2-digit',minute:'2-digit'})); }
+  catch(e){ if(e && e.code === 'invalid_argument'){ mode = 'local'; status('loc', 'Không có quyền lưu lên máy chủ – đang lưu trong trình duyệt; nhớ tải CSV khi xong'); } else { dirty = true; status('loc', 'Chưa lưu được lên máy chủ, sẽ thử lại'); setTimeout(flush, 4000 + Math.random()*2000); } }
+  writing = false; if(dirty && mode === 'server') setTimeout(flush, 300);
+}
+async function cap(name){ for(let i = 0; i < 50 && !window.claude; i++) await new Promise(r => setTimeout(r, 200)); try{ return window.claude ? await window.claude.use(name) : null; }catch(e){ return null; } }
+async function start(){
+  render(); status('loc', 'Lưu trong trình duyệt này'); $('code').focus();
+  downloads = await cap('downloads'); if(!downloads) $('dl').hidden = true;
+  user = await cap('user'); db = await cap('db');
+  try{ uid = user ? await user.id() : null; }catch(e){ uid = null; }
+  if(!db || !uid){ status('loc', 'Lưu trong trình duyệt này – nhớ tải CSV khi xong'); return; }
+  try{ canWrite = await user.can('data.write'); }catch(e){ canWrite = null; }
+  if(canWrite === false){ status('loc', 'Lưu trong trình duyệt này – nhớ tải CSV khi xong'); }
+  else {
+    mode = 'server';
+    const t = setTimeout(() => status('loc', 'Chưa kết nối được máy chủ – vẫn lưu trong trình duyệt'), 10000);
+    try{ const snap = await db.doc('tbx/' + uid).get(); clearTimeout(t);
+      const b = snap.exists ? JSON.parse(JSON.stringify(snap.data())) : null; srvDoc = b && b.by_code ? b : {by_code:{}};
+      status('ok', 'Đã kết nối – kết quả sẽ lưu tự động');
+    }catch(e){ clearTimeout(t); status('loc', 'Chưa kết nối được máy chủ – vẫn lưu trong trình duyệt'); }
+  }
+  let owner = false; try{ owner = await user.isOwner(); }catch(e){}
+  if(owner) ownerPanel();
+}
+function ownerPanel(){
+  $('own').hidden = false;
+  const rows = $('ownrows'); let docs = [];
+  db.collection('tbx').onSnapshot(s => { docs = s.docs; draw(); }, () => { rows.innerHTML = '<tr><td colspan="4">Không đọc được dữ liệu.</td></tr>'; });
+  function draw(){
+    rows.textContent = '';
+    if(!docs.length){ rows.innerHTML = '<tr><td colspan="4" class="small">Chưa có bản thẩm định nào lưu trên máy chủ (người xem qua link công khai lưu trong trình duyệt của họ và gửi CSV).</td></tr>'; return; }
+    for(const d of docs){ const m = (d.data() || {}).by_code || {};
+      for(const [code, b] of Object.entries(m)){ const st = {code, items:b.items || {}}, tr = document.createElement('tr');
+        const c1 = document.createElement('td'); c1.textContent = code;
+        const c2 = document.createElement('td'); c2.className = 'n'; c2.textContent = `${Number(b.n_done)||0}/${N}`;
+        const c3 = document.createElement('td'); c3.className = 'n'; c3.textContent = b.updated ? new Date(b.updated).toLocaleString('vi-VN') : '';
+        const c4 = document.createElement('td'); const bt = document.createElement('button'); bt.textContent = downloads ? 'Tải CSV' : 'Sao chép CSV';
+        bt.onclick = () => downloads ? offer(st, $('outmsg')) : copy(st, $('outmsg')); c4.append(bt);
+        tr.append(c1, c2, c3, c4); rows.append(tr); } }
+  }
+}
+start();
+}
+</script>
+</body>
+</html>

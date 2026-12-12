@@ -1,0 +1,491 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rdf:RDF
+   xmlns:dcterms="http://purl.org/dc/terms/"
+   xmlns:owl="http://www.w3.org/2002/07/owl#"
+   xmlns:prov="http://www.w3.org/ns/prov#"
+   xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+   xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+   xmlns:veo="https://github.com/minkduck/KG-BERT-Vietnamese-Emotion-Classification/veo-a#"
+>
+  <rdf:Description rdf:nodeID="N3ec2a8eb077b45a1bc23b6c04c919cbc">
+    <rdf:first rdf:resource="https://github.com/minkduck/KG-BERT-Vietnamese-Emotion-Classification/veo-a#NegativeValence"/>
+    <rdf:rest rdf:nodeID="N14dd87df3cf54f36bbbb8cb6255960fc"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N092202ccaf4c4111ae7ef171b340804a">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://github.com/minkduck/KG-BERT-Vietnamese-Emotion-Classification/veo-a#hasAppraisal"/>
+    <owl:someValuesFrom rdf:resource="https://github.com/minkduck/KG-BERT-Vietnamese-Emotion-Classification/veo-a#Loss"/>
+    <rdfs:subClassOf rdf:resource="https://github.com/minkduck/KG-BERT-Vietnamese-Emotion-Classification/veo-a#NegativeValence"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://github.com/minkduck/KG-BERT-Vietnamese-Emotion-Classification/veo-a#uitvsmec_Disgust">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">uit-vsmec: Disgust</rdfs:label>
+    <owl:equivalentClass rdf:resource="https://github.com/minkduck/KG-BERT-Vietnamese-Emotion-Classification/veo-a#Disgust"/>
+    <veo:definitionDL>uit-vsmec:Disgust ≡ Disgust</veo:definitionDL>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N44e607c4885c4800ad53ff9ad09697ec">
+    <rdf:first rdf:resource="https://github.com/minkduck/KG-BERT-Vietnamese-Emotion-Classification/veo-a#NegativeValence"/>
+    <rdf:rest rdf:nodeID="Ndf659e03342a485cba55832cbe412a98"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nd0635c4482bd44e1b6529699093b88ca">
+    <rdf:first rdf:nodeID="N6992c3c9968447ee91d13364f36305dd"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N672f1cb092bf4e28bdadb69e114b0801">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:complementOf rdf:resource="https://github.com/minkduck/KG-BERT-Vietnamese-Emotion-Classification/veo-a#NegativeValence"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nbd8afd2d286944769691a8de14b5c75f">
+    <rdf:first rdf:resource="https://github.com/minkduck/KG-BERT-Vietnamese-Emotion-Classification/veo-a#PositiveValence"/>
+    <rdf:rest rdf:nodeID="Nd0635c4482bd44e1b6529699093b88ca"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://github.com/minkduck/KG-BERT-Vietnamese-Emotion-Classification/veo-a#Neutral">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="https://github.com/minkduck/KG-BERT-Vietnamese-Emotion-Classification/veo-a#EmotionCategory"/>
+    <rdfs:subClassOf rdf:nodeID="N23f254cc8ffe499cab94bb1e3e401e46"/>
+    <veo:definitionDL>Neutral ⊑ ¬Pos ⊓ ¬Neg</veo:definitionDL>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N98b7a7c4b66647bd858ba8c1e2ddbf33">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:intersectionOf rdf:nodeID="N8b1b65646f8b4423a66d4d8f69a83630"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N84ea1de1926f43628224ac1459a1492f">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:unionOf rdf:nodeID="Ncef21eeea1b64a5ab42a51aab1c1ba11"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://github.com/minkduck/KG-BERT-Vietnamese-Emotion-Classification/veo-a#Unpredictability">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="https://github.com/minkduck/KG-BERT-Vietnamese-Emotion-Classification/veo-a#Appraisal"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N23f254cc8ffe499cab94bb1e3e401e46">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:intersectionOf rdf:nodeID="N0cdf081da1114d0b80b96a3b7696b9c5"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N84f2c8e944ee4c19adc5bff3633b9e25">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://github.com/minkduck/KG-BERT-Vietnamese-Emotion-Classification/veo-a#hasAppraisal"/>
+    <owl:someValuesFrom rdf:resource="https://github.com/minkduck/KG-BERT-Vietnamese-Emotion-Classification/veo-a#Unpleasantness"/>
+    <rdfs:subClassOf rdf:resource="https://github.com/minkduck/KG-BERT-Vietnamese-Emotion-Classification/veo-a#NegativeValence"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N3adcb0783c954ee493e8edb6e1d5d902">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:intersectionOf rdf:nodeID="N5d7e6b23de5044f190f8b8c5099e981f"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://github.com/minkduck/KG-BERT-Vietnamese-Emotion-Classification/veo-a#uitvsmec_Anger">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">uit-vsmec: Anger</rdfs:label>
+    <owl:equivalentClass rdf:resource="https://github.com/minkduck/KG-BERT-Vietnamese-Emotion-Classification/veo-a#Anger"/>
+    <veo:definitionDL>uit-vsmec:Anger ≡ Anger</veo:definitionDL>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N16f209cc75454bb8be112e136095a532">
+    <rdf:first rdf:nodeID="Ncdf53664faa04f9f9a7eff849437aace"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://github.com/minkduck/KG-BERT-Vietnamese-Emotion-Classification/veo-a#AffectiveEpisode">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:disjointWith rdf:resource="https://github.com/minkduck/KG-BERT-Vietnamese-Emotion-Classification/veo-a#Appraisal"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N1b379ba7d0a2419686c8a617cb496e82">
+    <rdf:first rdf:resource="https://github.com/minkduck/KG-BERT-Vietnamese-Emotion-Classification/veo-a#GoalObstruction"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N434a035ee0524407a03915a5d6f18100">
+    <rdf:first rdf:resource="https://github.com/minkduck/KG-BERT-Vietnamese-Emotion-Classification/veo-a#Unfairness"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nea56df411a0c429689570765ae0d2c92">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:complementOf rdf:resource="https://github.com/minkduck/KG-BERT-Vietnamese-Emotion-Classification/veo-a#PositiveValence"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://github.com/minkduck/KG-BERT-Vietnamese-Emotion-Classification/veo-a/tbox/veo_a_tbox_r">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Ontology"/>
+    <owl:versionIRI rdf:resource="https://github.com/minkduck/KG-BERT-Vietnamese-Emotion-Classification/veo-a/tbox/veo_a_tbox_r/2026-12-10"/>
+    <rdfs:label xml:lang="en">VEO-A TBox: TBox-R</rdfs:label>
+    <dcterms:source>tbox_expert.json</dcterms:source>
+    <dcterms:source>annotation/tbox_review_N1.csv</dcterms:source>
+    <dcterms:source>annotation/tbox_review_N2.csv</dcterms:source>
+    <dcterms:source>annotation/tbox_review_synthesis.csv</dcterms:source>
+    <rdfs:comment xml:lang="en">TBox of the Vietnamese Emotion Ontology, appraisal release (VEO-A), as compiled into fuzzy constraints by OCAB. Emotion definitions are necessary conditions (E ⊑ D_E). Generated by ocab/tools/tbox_to_owl.py.</rdfs:comment>
+    <rdfs:comment xml:lang="en">Revision rule: change an axiom only when both experts asked for a change and agree on its content</rdfs:comment>
+    <prov:wasDerivedFrom rdf:resource="https://github.com/minkduck/KG-BERT-Vietnamese-Emotion-Classification/veo-a/tbox/veo_a_tbox_original"/>
+    <dcterms:created rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2026-12-10</dcterms:created>
+    <veo:revisionChange xml:lang="en">Sadness ⊑ Neg ⊓ ∃app.(Loss ⊔ GoalObstruction) (was Neg ⊓ ∃app.Loss)</veo:revisionChange>
+    <veo:revisionChange xml:lang="en">UIT-VSMEC Other: no TBox definition (⊤); was the fuzzy complement of the six emotion definitions</veo:revisionChange>
+    <veo:revisionChange xml:lang="en">removed GoalObstruction ⊑ Neg, Unfairness ⊑ Neg, Dangerousness ⊑ Neg (defaults, not axioms)</veo:revisionChange>
+    <veo:revisionChange xml:lang="en">removed Pleasantness ⊓ Unpleasantness ⊑ ⊥</veo:revisionChange>
+    <veo:revisionChange xml:lang="en">crowd-enVENT: Unfairness ← social_norms only; Dangerousness and Loss not mapped (masked)</veo:revisionChange>
+    <veo:documentationNote xml:lang="en">Enjoyment skos:closeMatch Happiness (was skos:exactMatch); the operational one-to-one label mapping is kept</veo:documentationNote>
+    <veo:documentationNote xml:lang="en">revised glosses (see glosses_v2); the existing human and LLM annotations used the original glosses</veo:documentationNote>
+    <veo:documentationNote xml:lang="en">Pos ⊓ Neg ⊑ ⊥ kept: both experts accept it for a single-valued dominant valence, which is how valence was annotated</veo:documentationNote>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://github.com/minkduck/KG-BERT-Vietnamese-Emotion-Classification/veo-a#uitvsfc_neutral">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">uit-vsfc: neutral</rdfs:label>
+    <owl:equivalentClass rdf:nodeID="N3adcb0783c954ee493e8edb6e1d5d902"/>
+    <veo:definitionDL>uit-vsfc:neutral ≡ ¬Pos ⊓ ¬Neg</veo:definitionDL>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nb1a3ba770c2e444cae15bf129f67ac61">
+    <rdf:first rdf:nodeID="Nea56df411a0c429689570765ae0d2c92"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://github.com/minkduck/KG-BERT-Vietnamese-Emotion-Classification/veo-a#Happiness">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="https://github.com/minkduck/KG-BERT-Vietnamese-Emotion-Classification/veo-a#EmotionCategory"/>
+    <rdfs:subClassOf rdf:nodeID="N73877619d9e4482d9bd9534626c2b5b3"/>
+    <veo:definitionDL>Happiness ⊑ Pos ⊓ ∃app.Pleasantness</veo:definitionDL>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://github.com/minkduck/KG-BERT-Vietnamese-Emotion-Classification/veo-a#uitvsmec_Sadness">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">uit-vsmec: Sadness</rdfs:label>
+    <owl:equivalentClass rdf:resource="https://github.com/minkduck/KG-BERT-Vietnamese-Emotion-Classification/veo-a#Sadness"/>
+    <veo:definitionDL>uit-vsmec:Sadness ≡ Sadness</veo:definitionDL>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://github.com/minkduck/KG-BERT-Vietnamese-Emotion-Classification/veo-a#NegativeValence">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="https://github.com/minkduck/KG-BERT-Vietnamese-Emotion-Classification/veo-a#AffectiveEpisode"/>
+    <rdfs:comment xml:lang="en">dominant valence of the writer, single-valued (at most one of Pos, Neg), as in the annotation guideline</rdfs:comment>
+    <rdfs:comment xml:lang="vi">valence chủ đạo của người viết, đơn trị (tối đa một trong Pos, Neg), như hướng dẫn gán nhãn</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://github.com/minkduck/KG-BERT-Vietnamese-Emotion-Classification/veo-a#Fear">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="https://github.com/minkduck/KG-BERT-Vietnamese-Emotion-Classification/veo-a#EmotionCategory"/>
+    <rdfs:subClassOf rdf:nodeID="N59d13698a5ad45df933d869939a1c595"/>
+    <veo:definitionDL>Fear ⊑ Neg ⊓ ∃app.(Dangerousness ⊔ LowPredictability)</veo:definitionDL>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://github.com/minkduck/KG-BERT-Vietnamese-Emotion-Classification/veo-a#Anger">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="https://github.com/minkduck/KG-BERT-Vietnamese-Emotion-Classification/veo-a#EmotionCategory"/>
+    <rdfs:subClassOf rdf:nodeID="N022750e8c5cc4503ace83f9aaec2f9a1"/>
+    <veo:definitionDL>Anger ⊑ Neg ⊓ ∃app.(GoalObstruction ⊔ Unfairness)</veo:definitionDL>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nc5a1c5db4e0447638f0580a19da0252a">
+    <rdf:first rdf:resource="https://github.com/minkduck/KG-BERT-Vietnamese-Emotion-Classification/veo-a#Dangerousness"/>
+    <rdf:rest rdf:nodeID="N64cc29c78f6a4d62b8d29f758370decf"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N8b1b65646f8b4423a66d4d8f69a83630">
+    <rdf:first rdf:resource="https://github.com/minkduck/KG-BERT-Vietnamese-Emotion-Classification/veo-a#PositiveValence"/>
+    <rdf:rest rdf:nodeID="N49e3f099033846468e9c6dbdb7e831a6"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Ncfb162c1d2ad42c69e10788cbe7bcf40">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://github.com/minkduck/KG-BERT-Vietnamese-Emotion-Classification/veo-a#hasAppraisal"/>
+    <owl:someValuesFrom rdf:nodeID="N602aaffc9f2a4d1592db262b37c85666"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N5d7e6b23de5044f190f8b8c5099e981f">
+    <rdf:first rdf:nodeID="N05a87ea4678148679575cfa13a7b620c"/>
+    <rdf:rest rdf:nodeID="N4786524cefeb4684ac2da3318cdd7360"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N331f2a6a15394c009c3e43a08eb9c67d">
+    <rdf:first rdf:resource="https://github.com/minkduck/KG-BERT-Vietnamese-Emotion-Classification/veo-a#NegativeValence"/>
+    <rdf:rest rdf:nodeID="Nb1a3ba770c2e444cae15bf129f67ac61"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://github.com/minkduck/KG-BERT-Vietnamese-Emotion-Classification/veo-a#uitvsmec_Enjoyment">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">uit-vsmec: Enjoyment</rdfs:label>
+    <owl:equivalentClass rdf:resource="https://github.com/minkduck/KG-BERT-Vietnamese-Emotion-Classification/veo-a#Happiness"/>
+    <veo:definitionDL>uit-vsmec:Enjoyment ≡ Happiness</veo:definitionDL>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N3dccff863ba645f38ec3378b76aab67e">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:complementOf rdf:resource="https://github.com/minkduck/KG-BERT-Vietnamese-Emotion-Classification/veo-a#NegativeValence"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://github.com/minkduck/KG-BERT-Vietnamese-Emotion-Classification/veo-a#Sadness">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="https://github.com/minkduck/KG-BERT-Vietnamese-Emotion-Classification/veo-a#EmotionCategory"/>
+    <rdfs:subClassOf rdf:nodeID="Nc817b380f7a346a089f55ca741d59f18"/>
+    <veo:definitionDL>Sadness ⊑ Neg ⊓ ∃app.(Loss ⊔ GoalObstruction)</veo:definitionDL>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://github.com/minkduck/KG-BERT-Vietnamese-Emotion-Classification/veo-a#Surprise">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="https://github.com/minkduck/KG-BERT-Vietnamese-Emotion-Classification/veo-a#EmotionCategory"/>
+    <rdfs:subClassOf rdf:nodeID="Ncfb162c1d2ad42c69e10788cbe7bcf40"/>
+    <veo:definitionDL>Surprise ⊑ ∃app.(Suddenness ⊔ Unpredictability)</veo:definitionDL>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N14dd87df3cf54f36bbbb8cb6255960fc">
+    <rdf:first rdf:nodeID="N7660529e361b4e0895296064de055053"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://github.com/minkduck/KG-BERT-Vietnamese-Emotion-Classification/veo-a#GoalObstruction">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="https://github.com/minkduck/KG-BERT-Vietnamese-Emotion-Classification/veo-a#Appraisal"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://github.com/minkduck/KG-BERT-Vietnamese-Emotion-Classification/veo-a#LowIntensity">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="https://github.com/minkduck/KG-BERT-Vietnamese-Emotion-Classification/veo-a#AffectiveEpisode"/>
+    <owl:disjointWith rdf:resource="https://github.com/minkduck/KG-BERT-Vietnamese-Emotion-Classification/veo-a#MediumIntensity"/>
+    <owl:disjointWith rdf:resource="https://github.com/minkduck/KG-BERT-Vietnamese-Emotion-Classification/veo-a#HighIntensity"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://github.com/minkduck/KG-BERT-Vietnamese-Emotion-Classification/veo-a#Unfairness">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="https://github.com/minkduck/KG-BERT-Vietnamese-Emotion-Classification/veo-a#Appraisal"/>
+    <rdfs:comment xml:lang="en">the writer judges that an agent (person, group or institution) acted wrongly or unfairly or violated a right or norm; an adverse outcome alone does not count</rdfs:comment>
+    <rdfs:comment xml:lang="vi">Người viết đánh giá một tác nhân (người, nhóm hay cơ chế) đã làm sai trái, bất công hoặc vi phạm quyền/chuẩn mực; kết quả bất lợi đơn thuần không tính</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://github.com/minkduck/KG-BERT-Vietnamese-Emotion-Classification/veo-a#uitvsfc_positive">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">uit-vsfc: positive</rdfs:label>
+    <owl:equivalentClass rdf:nodeID="N98b7a7c4b66647bd858ba8c1e2ddbf33"/>
+    <veo:definitionDL>uit-vsfc:positive ≡ Pos ⊓ ¬Neg</veo:definitionDL>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nbf55013d4c944c498571eba942118ddc">
+    <rdf:first rdf:nodeID="N672f1cb092bf4e28bdadb69e114b0801"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N31e8c23fb56249e797885a9d3e43bb97">
+    <rdf:first rdf:resource="https://github.com/minkduck/KG-BERT-Vietnamese-Emotion-Classification/veo-a#Fear"/>
+    <rdf:rest rdf:nodeID="N7f7e976a1b884240986c70b53b6ee13c"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://github.com/minkduck/KG-BERT-Vietnamese-Emotion-Classification/veo-a#uitvsmec_Other">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">uit-vsmec: Other</rdfs:label>
+    <rdfs:comment xml:lang="en">Label left undefined in this TBox (⊤); scored by the model alone.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://github.com/minkduck/KG-BERT-Vietnamese-Emotion-Classification/veo-a#uitvsmec_Surprise">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">uit-vsmec: Surprise</rdfs:label>
+    <owl:equivalentClass rdf:resource="https://github.com/minkduck/KG-BERT-Vietnamese-Emotion-Classification/veo-a#Surprise"/>
+    <veo:definitionDL>uit-vsmec:Surprise ≡ Surprise</veo:definitionDL>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N6992c3c9968447ee91d13364f36305dd">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://github.com/minkduck/KG-BERT-Vietnamese-Emotion-Classification/veo-a#hasAppraisal"/>
+    <owl:someValuesFrom rdf:resource="https://github.com/minkduck/KG-BERT-Vietnamese-Emotion-Classification/veo-a#Pleasantness"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://github.com/minkduck/KG-BERT-Vietnamese-Emotion-Classification/veo-a#PositiveValence">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="https://github.com/minkduck/KG-BERT-Vietnamese-Emotion-Classification/veo-a#AffectiveEpisode"/>
+    <rdfs:comment xml:lang="en">dominant valence of the writer, single-valued (at most one of Pos, Neg), as in the annotation guideline</rdfs:comment>
+    <rdfs:comment xml:lang="vi">valence chủ đạo của người viết, đơn trị (tối đa một trong Pos, Neg), như hướng dẫn gán nhãn</rdfs:comment>
+    <owl:disjointWith rdf:resource="https://github.com/minkduck/KG-BERT-Vietnamese-Emotion-Classification/veo-a#NegativeValence"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N9b508164009f4e83aff0c0cb493317e2">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:unionOf rdf:nodeID="Nc5a1c5db4e0447638f0580a19da0252a"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Ncdf53664faa04f9f9a7eff849437aace">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://github.com/minkduck/KG-BERT-Vietnamese-Emotion-Classification/veo-a#hasAppraisal"/>
+    <owl:someValuesFrom rdf:resource="https://github.com/minkduck/KG-BERT-Vietnamese-Emotion-Classification/veo-a#Unpleasantness"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N5a952212d7834367aa6bd8bf3200e0f9">
+    <rdf:first rdf:resource="https://github.com/minkduck/KG-BERT-Vietnamese-Emotion-Classification/veo-a#Loss"/>
+    <rdf:rest rdf:nodeID="N1b379ba7d0a2419686c8a617cb496e82"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N05a87ea4678148679575cfa13a7b620c">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:complementOf rdf:resource="https://github.com/minkduck/KG-BERT-Vietnamese-Emotion-Classification/veo-a#PositiveValence"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://github.com/minkduck/KG-BERT-Vietnamese-Emotion-Classification/veo-a#Loss">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="https://github.com/minkduck/KG-BERT-Vietnamese-Emotion-Classification/veo-a#Appraisal"/>
+    <rdfs:comment xml:lang="en">the writer has lost, or sees diminished, a person, relationship, opportunity, possession or state they value; the loss need not be permanent</rdfs:comment>
+    <rdfs:comment xml:lang="vi">Người viết mất hoặc bị suy giảm người, mối quan hệ, cơ hội, tài sản hay trạng thái có giá trị; không nhất thiết vĩnh viễn</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N7660529e361b4e0895296064de055053">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://github.com/minkduck/KG-BERT-Vietnamese-Emotion-Classification/veo-a#hasAppraisal"/>
+    <owl:someValuesFrom rdf:nodeID="N9b508164009f4e83aff0c0cb493317e2"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://github.com/minkduck/KG-BERT-Vietnamese-Emotion-Classification/veo-a#Unpleasantness">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="https://github.com/minkduck/KG-BERT-Vietnamese-Emotion-Classification/veo-a#Appraisal"/>
+    <rdfs:comment xml:lang="en">the object, person or behaviour itself is aversive to the writer (revulsion, physical or moral disgust); an event that is merely negative does not count</rdfs:comment>
+    <rdfs:comment xml:lang="vi">Bản thân đối tượng, người hay hành vi gây ác cảm cho người viết (ghê, tởm, ghê tởm thể chất hoặc đạo đức); sự việc chỉ đơn thuần tiêu cực thì không tính</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N022750e8c5cc4503ace83f9aaec2f9a1">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:intersectionOf rdf:nodeID="N44e607c4885c4800ad53ff9ad09697ec"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://github.com/minkduck/KG-BERT-Vietnamese-Emotion-Classification/veo-a#LowPredictability">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="https://github.com/minkduck/KG-BERT-Vietnamese-Emotion-Classification/veo-a#Appraisal"/>
+    <rdfs:comment xml:lang="en">the writer is uncertain how the consequences will unfold; worry is a frequent cue but not required</rdfs:comment>
+    <rdfs:comment xml:lang="vi">Người viết không chắc hậu quả, diễn biến sắp tới sẽ ra sao; lo lắng là dấu hiệu thường gặp nhưng không bắt buộc</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://github.com/minkduck/KG-BERT-Vietnamese-Emotion-Classification/veo-a#uitvsmec_Fear">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">uit-vsmec: Fear</rdfs:label>
+    <owl:equivalentClass rdf:resource="https://github.com/minkduck/KG-BERT-Vietnamese-Emotion-Classification/veo-a#Fear"/>
+    <veo:definitionDL>uit-vsmec:Fear ≡ Fear</veo:definitionDL>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://github.com/minkduck/KG-BERT-Vietnamese-Emotion-Classification/veo-a#hasAppraisal">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:domain rdf:resource="https://github.com/minkduck/KG-BERT-Vietnamese-Emotion-Classification/veo-a#AffectiveEpisode"/>
+    <rdfs:range rdf:resource="https://github.com/minkduck/KG-BERT-Vietnamese-Emotion-Classification/veo-a#Appraisal"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://github.com/minkduck/KG-BERT-Vietnamese-Emotion-Classification/veo-a#Dangerousness">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="https://github.com/minkduck/KG-BERT-Vietnamese-Emotion-Classification/veo-a#Appraisal"/>
+    <rdfs:comment xml:lang="en">the writer perceives a threat to themselves or to people or things they value (safety, health, wellbeing); urgency alone does not count</rdfs:comment>
+    <rdfs:comment xml:lang="vi">Người viết cảm nhận mối đe doạ với bản thân hoặc người, vật họ coi trọng (an toàn, sức khoẻ, đời sống); tính cấp bách đơn thuần không tính</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N73877619d9e4482d9bd9534626c2b5b3">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:intersectionOf rdf:nodeID="Nbd8afd2d286944769691a8de14b5c75f"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N72edd378e01f4010bec02698a1edcacd">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:unionOf rdf:nodeID="N5a952212d7834367aa6bd8bf3200e0f9"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N345cd1f7bc53408ab65e31f85a5f7758">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:intersectionOf rdf:nodeID="N2bc444693a934a0faf11e661462274e4"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N723277e2d2bf4e29b16b510b6c9c2017">
+    <rdf:first rdf:resource="https://github.com/minkduck/KG-BERT-Vietnamese-Emotion-Classification/veo-a#Neutral"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N4786524cefeb4684ac2da3318cdd7360">
+    <rdf:first rdf:nodeID="Na0a86ffe9dfa43f09c9b8b6b008e6856"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://github.com/minkduck/KG-BERT-Vietnamese-Emotion-Classification/veo-a#Disgust">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="https://github.com/minkduck/KG-BERT-Vietnamese-Emotion-Classification/veo-a#EmotionCategory"/>
+    <rdfs:subClassOf rdf:nodeID="N345cd1f7bc53408ab65e31f85a5f7758"/>
+    <veo:definitionDL>Disgust ⊑ Neg ⊓ ∃app.Unpleasantness</veo:definitionDL>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N64cc29c78f6a4d62b8d29f758370decf">
+    <rdf:first rdf:resource="https://github.com/minkduck/KG-BERT-Vietnamese-Emotion-Classification/veo-a#LowPredictability"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://github.com/minkduck/KG-BERT-Vietnamese-Emotion-Classification/veo-a#Appraisal">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nfa46fd2edd5b4fcf820df20b666178e6">
+    <rdf:first rdf:resource="https://github.com/minkduck/KG-BERT-Vietnamese-Emotion-Classification/veo-a#Anger"/>
+    <rdf:rest rdf:nodeID="N99820e5aa9374504b2817e3df9d4eb0f"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://github.com/minkduck/KG-BERT-Vietnamese-Emotion-Classification/veo-a#uitvsfc_negative">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">uit-vsfc: negative</rdfs:label>
+    <owl:equivalentClass rdf:nodeID="Na88b4a8ec5d6401e81362bf6da8cab82"/>
+    <veo:definitionDL>uit-vsfc:negative ≡ Neg ⊓ ¬Pos</veo:definitionDL>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://github.com/minkduck/KG-BERT-Vietnamese-Emotion-Classification/veo-a#revisionChange">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AnnotationProperty"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Naa8116de8c244ec4b688d5fdfbcf076d">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://github.com/minkduck/KG-BERT-Vietnamese-Emotion-Classification/veo-a#hasAppraisal"/>
+    <owl:someValuesFrom rdf:nodeID="N84ea1de1926f43628224ac1459a1492f"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://github.com/minkduck/KG-BERT-Vietnamese-Emotion-Classification/veo-a#Suddenness">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="https://github.com/minkduck/KG-BERT-Vietnamese-Emotion-Classification/veo-a#Appraisal"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N4c5a78a0baf54b40ade5c25a524d2ba7">
+    <rdf:first rdf:resource="https://github.com/minkduck/KG-BERT-Vietnamese-Emotion-Classification/veo-a#Surprise"/>
+    <rdf:rest rdf:nodeID="N723277e2d2bf4e29b16b510b6c9c2017"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Na0a86ffe9dfa43f09c9b8b6b008e6856">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:complementOf rdf:resource="https://github.com/minkduck/KG-BERT-Vietnamese-Emotion-Classification/veo-a#NegativeValence"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://github.com/minkduck/KG-BERT-Vietnamese-Emotion-Classification/veo-a#MediumIntensity">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="https://github.com/minkduck/KG-BERT-Vietnamese-Emotion-Classification/veo-a#AffectiveEpisode"/>
+    <owl:disjointWith rdf:resource="https://github.com/minkduck/KG-BERT-Vietnamese-Emotion-Classification/veo-a#HighIntensity"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://github.com/minkduck/KG-BERT-Vietnamese-Emotion-Classification/veo-a#EmotionCategory">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="https://github.com/minkduck/KG-BERT-Vietnamese-Emotion-Classification/veo-a#AffectiveEpisode"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://github.com/minkduck/KG-BERT-Vietnamese-Emotion-Classification/veo-a#Pleasantness">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="https://github.com/minkduck/KG-BERT-Vietnamese-Emotion-Classification/veo-a#Appraisal"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N602aaffc9f2a4d1592db262b37c85666">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:unionOf rdf:nodeID="N8549f97b0fd04f18b3f89d7b582affda"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nbcbab73f68624ad88751102871adbf0a">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://github.com/minkduck/KG-BERT-Vietnamese-Emotion-Classification/veo-a#hasAppraisal"/>
+    <owl:someValuesFrom rdf:nodeID="N72edd378e01f4010bec02698a1edcacd"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N8549f97b0fd04f18b3f89d7b582affda">
+    <rdf:first rdf:resource="https://github.com/minkduck/KG-BERT-Vietnamese-Emotion-Classification/veo-a#Suddenness"/>
+    <rdf:rest rdf:nodeID="Nd57dc8ae83a24cd0886d8eca6be5d933"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Ncef21eeea1b64a5ab42a51aab1c1ba11">
+    <rdf:first rdf:resource="https://github.com/minkduck/KG-BERT-Vietnamese-Emotion-Classification/veo-a#GoalObstruction"/>
+    <rdf:rest rdf:nodeID="N434a035ee0524407a03915a5d6f18100"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N49e3f099033846468e9c6dbdb7e831a6">
+    <rdf:first rdf:nodeID="N3dccff863ba645f38ec3378b76aab67e"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N28df44ec355e4a9198e49813a087b642">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AllDisjointClasses"/>
+    <owl:members rdf:nodeID="Nfa46fd2edd5b4fcf820df20b666178e6"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N99820e5aa9374504b2817e3df9d4eb0f">
+    <rdf:first rdf:resource="https://github.com/minkduck/KG-BERT-Vietnamese-Emotion-Classification/veo-a#Disgust"/>
+    <rdf:rest rdf:nodeID="N31e8c23fb56249e797885a9d3e43bb97"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N2bc444693a934a0faf11e661462274e4">
+    <rdf:first rdf:resource="https://github.com/minkduck/KG-BERT-Vietnamese-Emotion-Classification/veo-a#NegativeValence"/>
+    <rdf:rest rdf:nodeID="N16f209cc75454bb8be112e136095a532"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N59d13698a5ad45df933d869939a1c595">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:intersectionOf rdf:nodeID="N3ec2a8eb077b45a1bc23b6c04c919cbc"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nc916548407f54538a578935c1721cdba">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://github.com/minkduck/KG-BERT-Vietnamese-Emotion-Classification/veo-a#hasAppraisal"/>
+    <owl:someValuesFrom rdf:resource="https://github.com/minkduck/KG-BERT-Vietnamese-Emotion-Classification/veo-a#Pleasantness"/>
+    <rdfs:subClassOf rdf:resource="https://github.com/minkduck/KG-BERT-Vietnamese-Emotion-Classification/veo-a#PositiveValence"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N7f7e976a1b884240986c70b53b6ee13c">
+    <rdf:first rdf:resource="https://github.com/minkduck/KG-BERT-Vietnamese-Emotion-Classification/veo-a#Happiness"/>
+    <rdf:rest rdf:nodeID="Ncbf2c10f568d40a7b9c760c781de9dcc"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Ndf659e03342a485cba55832cbe412a98">
+    <rdf:first rdf:nodeID="Naa8116de8c244ec4b688d5fdfbcf076d"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nf83048635ef446a9820b70fe8a40074c">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:complementOf rdf:resource="https://github.com/minkduck/KG-BERT-Vietnamese-Emotion-Classification/veo-a#PositiveValence"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N0cdf081da1114d0b80b96a3b7696b9c5">
+    <rdf:first rdf:nodeID="Nf83048635ef446a9820b70fe8a40074c"/>
+    <rdf:rest rdf:nodeID="Nbf55013d4c944c498571eba942118ddc"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://github.com/minkduck/KG-BERT-Vietnamese-Emotion-Classification/veo-a#definitionDL">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AnnotationProperty"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Na88b4a8ec5d6401e81362bf6da8cab82">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:intersectionOf rdf:nodeID="N331f2a6a15394c009c3e43a08eb9c67d"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nc817b380f7a346a089f55ca741d59f18">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:intersectionOf rdf:nodeID="N8692564c6dd246389f763a61005e4004"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nfe6be82220f342139ca0a9a620b3226f">
+    <rdf:first rdf:nodeID="Nbcbab73f68624ad88751102871adbf0a"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Ncbf2c10f568d40a7b9c760c781de9dcc">
+    <rdf:first rdf:resource="https://github.com/minkduck/KG-BERT-Vietnamese-Emotion-Classification/veo-a#Sadness"/>
+    <rdf:rest rdf:nodeID="N4c5a78a0baf54b40ade5c25a524d2ba7"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://github.com/minkduck/KG-BERT-Vietnamese-Emotion-Classification/veo-a#HighIntensity">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="https://github.com/minkduck/KG-BERT-Vietnamese-Emotion-Classification/veo-a#AffectiveEpisode"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nd57dc8ae83a24cd0886d8eca6be5d933">
+    <rdf:first rdf:resource="https://github.com/minkduck/KG-BERT-Vietnamese-Emotion-Classification/veo-a#Unpredictability"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N8692564c6dd246389f763a61005e4004">
+    <rdf:first rdf:resource="https://github.com/minkduck/KG-BERT-Vietnamese-Emotion-Classification/veo-a#NegativeValence"/>
+    <rdf:rest rdf:nodeID="Nfe6be82220f342139ca0a9a620b3226f"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://github.com/minkduck/KG-BERT-Vietnamese-Emotion-Classification/veo-a#documentationNote">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AnnotationProperty"/>
+  </rdf:Description>
+</rdf:RDF>

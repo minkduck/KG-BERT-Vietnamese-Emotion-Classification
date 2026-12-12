@@ -1,0 +1,195 @@
+{
+ "v1_broadU": {
+  "positives_per_concept": {
+   "Pleasantness": 292,
+   "Unpleasantness": 313,
+   "GoalObstruction": 46,
+   "Unfairness": 111,
+   "Dangerousness": 49,
+   "LowPredictability": 14,
+   "Suddenness": 11,
+   "Unpredictability": 44,
+   "Loss": 68,
+   "Pos": 296,
+   "Neg": 355,
+   "LowIntensity": 340,
+   "MediumIntensity": 279,
+   "HighIntensity": 100
+  },
+  "blank_(unsure)_per_concept": {
+   "Pleasantness": 66,
+   "Unpleasantness": 53,
+   "GoalObstruction": 7,
+   "Unfairness": 38,
+   "Dangerousness": 12,
+   "LowPredictability": 9,
+   "Suddenness": 1,
+   "Unpredictability": 7,
+   "Loss": 35,
+   "Pos": 0,
+   "Neg": 0,
+   "LowIntensity": 0,
+   "MediumIntensity": 0,
+   "HighIntensity": 0
+  },
+  "tbox_consistency_by_gold_emotion": [
+   {
+    "gold": "Anger",
+    "n": 54.0,
+    "satisfied_ge_0_5": 81.5,
+    "gold_in_top": 75.9,
+    "gold_unique_top": 0.0
+   },
+   {
+    "gold": "Disgust",
+    "n": 154.0,
+    "satisfied_ge_0_5": 74.7,
+    "gold_in_top": 74.0,
+    "gold_unique_top": 34.4
+   },
+   {
+    "gold": "Enjoyment",
+    "n": 226.0,
+    "satisfied_ge_0_5": 88.9,
+    "gold_in_top": 88.9,
+    "gold_unique_top": 83.2
+   },
+   {
+    "gold": "Fear",
+    "n": 47.0,
+    "satisfied_ge_0_5": 76.6,
+    "gold_in_top": 74.5,
+    "gold_unique_top": 17.0
+   },
+   {
+    "gold": "Other",
+    "n": 147.0,
+    "satisfied_ge_0_5": 54.4,
+    "gold_in_top": 54.4,
+    "gold_unique_top": 52.4
+   },
+   {
+    "gold": "Sadness",
+    "n": 135.0,
+    "satisfied_ge_0_5": 54.8,
+    "gold_in_top": 44.4,
+    "gold_unique_top": 7.4
+   },
+   {
+    "gold": "Surprise",
+    "n": 37.0,
+    "satisfied_ge_0_5": 51.4,
+    "gold_in_top": 51.4,
+    "gold_unique_top": 21.6
+   },
+   {
+    "gold": "ALL",
+    "n": 800.0,
+    "satisfied_ge_0_5": 71.1,
+    "gold_in_top": 68.8,
+    "gold_unique_top": 43.0
+   }
+  ],
+  "tbox_readout_macro_f1_unique_top": 34.7
+ },
+ "final": {
+  "positives_per_concept": {
+   "Pleasantness": 292,
+   "Unpleasantness": 85,
+   "GoalObstruction": 46,
+   "Unfairness": 111,
+   "Dangerousness": 49,
+   "LowPredictability": 14,
+   "Suddenness": 11,
+   "Unpredictability": 44,
+   "Loss": 68,
+   "Pos": 296,
+   "Neg": 355,
+   "LowIntensity": 340,
+   "MediumIntensity": 279,
+   "HighIntensity": 100
+  },
+  "blank_(unsure)_per_concept": {
+   "Pleasantness": 66,
+   "Unpleasantness": 68,
+   "GoalObstruction": 7,
+   "Unfairness": 38,
+   "Dangerousness": 12,
+   "LowPredictability": 9,
+   "Suddenness": 1,
+   "Unpredictability": 7,
+   "Loss": 35,
+   "Pos": 0,
+   "Neg": 0,
+   "LowIntensity": 0,
+   "MediumIntensity": 0,
+   "HighIntensity": 0
+  },
+  "tbox_consistency_by_gold_emotion": [
+   {
+    "gold": "Anger",
+    "n": 54.0,
+    "satisfied_ge_0_5": 81.5,
+    "gold_in_top": 79.6,
+    "gold_unique_top": 57.4
+   },
+   {
+    "gold": "Disgust",
+    "n": 154.0,
+    "satisfied_ge_0_5": 53.9,
+    "gold_in_top": 49.4,
+    "gold_unique_top": 23.4
+   },
+   {
+    "gold": "Enjoyment",
+    "n": 226.0,
+    "satisfied_ge_0_5": 88.9,
+    "gold_in_top": 88.9,
+    "gold_unique_top": 83.2
+   },
+   {
+    "gold": "Fear",
+    "n": 47.0,
+    "satisfied_ge_0_5": 76.6,
+    "gold_in_top": 74.5,
+    "gold_unique_top": 70.2
+   },
+   {
+    "gold": "Other",
+    "n": 147.0,
+    "satisfied_ge_0_5": 59.2,
+    "gold_in_top": 59.2,
+    "gold_unique_top": 53.7
+   },
+   {
+    "gold": "Sadness",
+    "n": 135.0,
+    "satisfied_ge_0_5": 54.8,
+    "gold_in_top": 51.9,
+    "gold_unique_top": 34.8
+   },
+   {
+    "gold": "Surprise",
+    "n": 37.0,
+    "satisfied_ge_0_5": 51.4,
+    "gold_in_top": 51.4,
+    "gold_unique_top": 21.6
+   },
+   {
+    "gold": "ALL",
+    "n": 800.0,
+    "satisfied_ge_0_5": 68.0,
+    "gold_in_top": 66.4,
+    "gold_unique_top": 52.8
+   }
+  ],
+  "tbox_readout_macro_f1_unique_top": 51.7,
+  "valence_agreement": {
+   "Neg_gold_with_Neg=1_%": 82.1,
+   "Pos_gold_with_Pos=1_%": 88.9,
+   "Other_gold_with_no_valence_%": 55.1
+  }
+ },
+ "n_items": 800,
+ "annotator": "LLM annotator (Claude Opus 5.5), text only; ? = unsure -> blank"
+}

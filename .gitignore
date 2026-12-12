@@ -73,3 +73,6 @@ venv.bak/
 *~
 .DS_Store
 Thumbs.db
+
+# OCAB library source (ocab/lib is source code, not a build directory)
+!ocab/lib/

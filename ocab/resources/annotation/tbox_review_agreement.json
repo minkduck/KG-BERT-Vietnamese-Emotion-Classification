@@ -1,0 +1,49 @@
+{
+ "cohen_kappa_3cat": 0.49230769230769234,
+ "cohen_kappa_3cat_ci": [
+  0.248186298914667,
+  0.7227652011697083
+ ],
+ "alpha_nominal_3cat": 0.4857316332726169,
+ "alpha_ordinal_3cat": 0.49727760004633514,
+ "alpha_ordinal_ci": [
+  0.15877293738008022,
+  0.7609713174048589
+ ],
+ "gwet_ac1_3cat": 0.6132521974306965,
+ "cohen_kappa_bin": 0.4890829694323145,
+ "cohen_kappa_bin_ci": [
+  0.2081159143423758,
+  0.7475728155339807
+ ],
+ "gwet_ac1_bin": 0.5911473500291206,
+ "confusion": {
+  "agree": {
+   "agree": 8,
+   "disagree": 0,
+   "revise": 1
+  },
+  "disagree": {
+   "agree": 1,
+   "disagree": 2,
+   "revise": 1
+  },
+  "revise": {
+   "agree": 7,
+   "disagree": 1,
+   "revise": 18
+  }
+ },
+ "marginals": {
+  "N1": {
+   "revise": 20,
+   "agree": 16,
+   "disagree": 3
+  },
+  "N2": {
+   "revise": 26,
+   "agree": 9,
+   "disagree": 4
+  }
+ }
+}

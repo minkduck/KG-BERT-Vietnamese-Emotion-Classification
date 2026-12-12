@@ -1,0 +1,8 @@
+{
+ "tbox_triples": 2201,
+ "hermit_consistent": true,
+ "unsatisfiable_classes": [],
+ "shacl_conforms": true,
+ "shacl_report_head": "Validation Report\nConforms: True\n",
+ "full_triples": 96102
+}
